@@ -7,12 +7,13 @@ Categories (`category` column in `data/forecasters.csv`; add new ones freely):
 | Category | Meaning |
 |---|---|
 | `lab_exec` | Founders/executives of AI labs, incl. company targets and projections |
-| `lab_employee` / `lab_employee_former` | Current or former frontier-lab staff |
+| `lab_employee` | Current frontier-lab staff |
 | `superforecaster` | Track-record forecasters and forecasting groups (e.g. FRI's LEAP superforecasters) |
 | `skeptic` | Self-described AI skeptics (public statement before 25 Jan 2026), found by blind labelling of leaderboard names |
 | `researcher` | Safety, evals and forecasting researchers (Epoch, METR, Redwood, AI Futures, ...) |
 | `expert_panel` | Group medians from expert panels |
 | `aggregate` | Crowd baselines (survey median, LEAP public) |
+| `none` | Fits no category; not a group, but counted in the H3 comparison pool |
 
 ## Where the numbers come from
 

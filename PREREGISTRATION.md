@@ -35,8 +35,7 @@ Status is judged as of 25 Jan 2026 from public bios, LinkedIn or org pages. Wher
 3. **skeptic** (self-described): before 25 Jan 2026 the person publicly called themselves a skeptic (or sceptic) about AI capabilities, progress, timelines or hype, e.g. "AI skeptic", "AGI skeptic", "LLM skeptic", "skeptical of short timelines". The statement must be dated and archived (`evidence_url`, `evidence_date`). Skepticism only about AI risk ("doom skeptic") does not count: it is a different claim, often held together with bullish views on capabilities. Coders look for the self-description in bios and posts; they do not judge whether someone's views are skeptical. Skeptics come only from the blind labelling of leaderboard names, not from a hand-picked list.
 4. **superforecaster**: Good Judgment superforecaster, Samotsvety member, or top 100 on Metaculus or GJ Open. A good 2025 AI Digest rank does **not** count, because that would make the label depend on the outcome being studied. It is used in the persistence analysis (section 6) instead.
 5. **researcher**: works at an AI safety, evaluations, policy or forecasting organization (e.g. Epoch, METR, Redwood, AI Futures Project, Apollo, FAR, IAPS, RAND, Open Philanthropy).
-6. **lab_employee_former**: no rule above applies, but previously worked at a frontier lab.
-7. **other**: everyone else.
+Names that fit none of rules 1-5 (including former lab staff who fit none of them) are marked `none`. `none` is not a group: it is not reported or tested, but those people stay in the "all other named forecasters" pool for H3.
 
 For the primary tests, **lab = lab_exec + lab_employee**.
 
@@ -75,7 +74,7 @@ Data for H1–H2: per-person predictions. If the 2026 leaderboard publishes the 
 - **S1:** also include `approximate` forecasts.
 - **S2:** `norm_width` × 0.5 and × 2. If AI Digest publishes median CI widths, those replace the placeholders as the primary value; the placeholders become a sensitivity analysis.
 - **S3:** include post-close edits.
-- **S4:** merge `lab_employee_former` into lab.
+- **S4:** removed (see Deviations log, 27 Nov 2026).
 - **S5:** a version of H3 that drops the questions tagged [partly known].
 
 ## 8. Selection and reporting
@@ -89,3 +88,4 @@ Data for H1–H2: per-person predictions. If the 2026 leaderboard publishes the 
 | Date | Change | Reason |
 |---|---|---|
 | 27 Nov 2026 | Rule 3 (skeptic) changed from analyst-judged statements (human-level AI over 15 years away, plateau, bubble) to self-description before close. Hand-picked skeptics (Ramez Naam, Gary Marcus) removed from the roster. H2 data note added. Original wording: commit a53cb5a. | Decided before any 2026 leaderboard data or outside timestamp; self-description removes the analyst's judgement from who counts as a skeptic. |
+| 27 Nov 2026 | Categories `lab_employee_former` and `other` removed; names fitting no rule are marked `none` and stay in the H3 comparison pool. S4 (merge former lab staff into lab) removed. | Decided before any 2026 leaderboard data, to focus on the four primary groups. |

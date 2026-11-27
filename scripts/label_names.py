@@ -16,7 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LABELS = ROOT / "labels"
-CATEGORIES = {"lab_exec", "lab_employee", "skeptic", "superforecaster", "researcher", "lab_employee_former", "other"}
+CATEGORIES = {"lab_exec", "lab_employee", "skeptic", "superforecaster", "researcher", "none"}
 FIELDS = ["leaderboard_name", "coder_a", "coder_b", "final_category", "evidence_url", "evidence_date", "notes"]
 CLOSE = "2026-01-25"
 

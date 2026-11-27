@@ -3,7 +3,7 @@
   python scripts/score.py                 # primary analysis
   python scripts/score.py --sensitivity   # also writes reports/sensitivity_S1..S5.md
 Options (used by the sensitivity runs): --include-approximate (S1) --norm-scale X (S2)
-  --include-post-close (S3) --merge-former (S4) --drop-known (S5)
+  --include-post-close (S3) --drop-known (S5)
 """
 import csv
 import json
@@ -25,7 +25,7 @@ PRIMARY_GROUPS = ["lab", "superforecaster", "skeptic", "researcher"]
 MIN_N = 3
 SENSITIVITY = {
     "S1": ["--include-approximate"], "S2a": ["--norm-scale", "0.5"], "S2b": ["--norm-scale", "2"],
-    "S3": ["--include-post-close"], "S4": ["--merge-former"], "S5": ["--drop-known"],
+    "S3": ["--include-post-close"], "S5": ["--drop-known"],
 }
 
 
@@ -68,19 +68,18 @@ class Opts:
     def __init__(self, argv):
         self.approx = "--include-approximate" in argv
         self.post_close = "--include-post-close" in argv
-        self.merge_former = "--merge-former" in argv
         self.drop_known = "--drop-known" in argv
         self.norm_scale = float(argv[argv.index("--norm-scale") + 1]) if "--norm-scale" in argv else 1.0
 
     def describe(self):
         bits = [n for n, on in [("approximate forecasts included", self.approx), ("post-close edits included", self.post_close),
-                                ("former lab staff merged into lab", self.merge_former), ("[partly known] questions dropped", self.drop_known)] if on]
+                                ("[partly known] questions dropped", self.drop_known)] if on]
         if self.norm_scale != 1:
             bits.append(f"norm_width x {self.norm_scale}")
         return "; ".join(bits) or "primary analysis"
 
     def group(self, category):
-        if category in ("lab_exec", "lab_employee") or (self.merge_former and category == "lab_employee_former"):
+        if category in ("lab_exec", "lab_employee"):
             return "lab"
         return category
 
@@ -120,7 +119,7 @@ class Study:
         return list(best.values())
 
     def cat(self, name):
-        return self.o.group(self.people.get(name, {}).get("category", "other"))
+        return self.o.group(self.people.get(name, {}).get("category", "none"))
 
 
 # ---------- report sections ----------

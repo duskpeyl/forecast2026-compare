@@ -62,21 +62,20 @@ Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descr
 | researcher | Josh You | 13 | 0.18 | 10 |
 | superforecaster | Peter Wildeford | 14 | 0.17 | 10 |
 | researcher | Thomas Larsen | 16 | 0.17 | 10 |
-| other | Nathan Labenz | 23 | 0.15 | 10 |
+| none | Nathan Labenz | 23 | 0.15 | 10 |
 | researcher | Buck Shlegeris | 35 | 0.14 | 10 |
-| lab_employee_former | Daniel Kokotajlo | 41 | 0.13 | 10 |
-| other | Anton Troynikov | 82 | 0.11 | 8 |
+| researcher | Daniel Kokotajlo | 41 | 0.13 | 10 |
+| none | Anton Troynikov | 82 | 0.11 | 8 |
 | researcher | Alex Mallen | 87 | 0.09 | 10 |
-| other | Tamay Besiroglu | 94 | 0.14 | 6 |
+| none | Tamay Besiroglu | 94 | 0.14 | 6 |
 | researcher | Nikola Jurkovic | 128 | 0.06 | 10 |
 | researcher | Jaime Sevilla | 129 | 0.06 | 10 |
-| other | Eugene Cheah | 247 | -0.00 | 7 |
-| other | Steve Newman | 264 | -0.13 | 1 |
-| other | Nathan Young | 293 | -0.03 | 10 |
+| none | Eugene Cheah | 247 | -0.00 | 7 |
+| none | Steve Newman | 264 | -0.13 | 1 |
+| none | Nathan Young | 293 | -0.03 | 10 |
 
 | Group | n | Mean score per Q |
 |---|---|---|
-| lab_employee_former | 1 | 0.13 |
-| other | 6 | 0.04 |
-| researcher | 9 | 0.14 |
+| none | 6 | 0.04 |
+| researcher | 10 | 0.14 |
 | superforecaster | 1 | 0.17 |
