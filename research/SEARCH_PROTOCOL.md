@@ -46,3 +46,20 @@ One CSV per searcher in `research/sweep_<A|B|C>.csv`:
 ## Follow-up: X search (28 Nov 2026, signed-in browser)
 
 Queries: `forecast2026.ai until:2026-03-01`, `"My 2026 AI Forecast"`, `forecast2026 since:2026-01-01 until:2026-04-01`, `"forecasting survey" since:2026-01-10 until:2026-03-01`, `to:aidigest_` (Dec 2025 to Feb 2026), `from:aidigest_` and `from:adambinksmith` (Jan to Feb 2026), and the quotes of AI Digest's 20 and 24 Jan survey posts and Eli Lifland's 17 Jan announcement. Results in `sweep_X.csv`; card images in `evidence/`. Replies to tweets are only partly searchable on X, so more cards may exist.
+
+## Search 2: targeted lab-staff and skeptic forecasts (fixed 28 Nov 2026, before running)
+
+Unlike the sweep, this search **selects by category**, so its finds are reported separately (`sweep_targeted.csv`) and flagged as targeted in any table that uses them.
+
+- **Who:** (a) executives and employees of the rule-1 labs as of 25 Jan 2026; (b) people who called themselves AI skeptics before 25 Jan 2026.
+- **What counts:** numeric forecasts of any of the 10 questions made on or before the close, including share cards and company plans (company plans are `related` unless they give the three-company sum).
+- **Terms:** each lab name plus `2026 revenue` / `forecast2026` / `2026 predictions` / `FrontierMath` / `METR time horizon`; `"AI skeptic" 2026 predictions`; `"AGI skeptic" predictions 2026`; `"2026 predictions" AI bubble`; plus the share-card terms from the sweep restricted to these people.
+- Same recording, archive and quote rules as the sweep. Record every person checked, including those with no numbers.
+
+## Search 3: self-described skeptics before the close (fixed 28 Nov 2026, before running)
+
+Builds `skeptic_selfdesc.csv`: people with a public, dated statement on or before 25 Jan 2026 calling themselves a skeptic/sceptic about AI capabilities, progress, timelines or hype (rule 3). No scores exist yet, so this stays blind. It is an aid for the leaderboard labellers, who must still check every name, not only listed ones.
+
+- **Columns:** `name,handles,statement_quote,statement_date,source_url,archive_url,notes`. Quote under 15 words.
+- **Terms:** `"I'm an AI skeptic"`, `"as an AI skeptic"`, `"AI skeptic" bio`, `"AGI skeptic"`, `"LLM skeptic"`, `"skeptical of short timelines"`, `"AI sceptic"`, X bios via search engines.
+- Exclude risk-only skepticism ("doom skeptic") and third-party labels ("critics such as X") without the person's own words.
