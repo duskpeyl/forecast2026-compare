@@ -1,0 +1,19 @@
+forecaster,question_id,median,p_low,p_high,interval,comparability,made_on,source_url,notes
+Survey crowd median,metr_doubling,4.55,,,,exact,2026-01-25,https://forecast2026.ai/,n=642
+Survey crowd median,frontiermath_t4,62,,,,exact,2026-01-25,https://forecast2026.ai/,n=610
+Survey crowd median,remote_labor_index,18,,,,exact,2026-01-25,https://forecast2026.ai/,n=593
+Survey crowd median,openai_proof_qa,30,,,,exact,2026-01-25,https://forecast2026.ai/,n=579
+Survey crowd median,gsobench,60,,,,exact,2026-01-25,https://forecast2026.ai/,n=559
+Survey crowd median,eci,170,,,,exact,2026-01-25,https://forecast2026.ai/,n=547
+Survey crowd median,revenue,100,,,,exact,2026-01-25,https://forecast2026.ai/,n=557
+Survey crowd median,public_attention,1.5,,,,exact,2026-01-25,https://forecast2026.ai/,n=565
+Survey crowd median,metr_uplift,1.4,,,,exact,2026-01-25,https://forecast2026.ai/,n=553
+Survey crowd median,yougov_net,-15,,,,exact,2026-01-25,https://forecast2026.ai/,n=549
+Ajeya Cotra,eci,169,,,,exact,2026-01,https://www.planned-obsolescence.org/p/ai-predictions-for-2026,Top ECI score by 31 Dec 2026
+Ajeya Cotra,revenue,150,60,300,p20-p80,exact,2026-02-18,https://www.planned-obsolescence.org/p/ai-predictions-for-2026,"Posted $110B, then edited 18 Feb: meant $150B (5x $30.5B). Interval was given for the $110B version."
+Ajeya Cotra,public_attention,2,1,7,p20-p80,approximate,2026-01,https://www.planned-obsolescence.org/p/ai-predictions-for-2026,Gallup December 2026 figure; survey uses a 4-month average
+Ajeya Cotra,yougov_net,4,-10,8,p20-p80,related,2026-01,https://www.planned-obsolescence.org/p/ai-predictions-for-2026,David Shor-style net optimism poll; not YouGov. Not scored by default
+LEAP superforecasters (median),revenue,90,,,,related,2026-08-11,https://leap.forecastingresearch.org/reports/wave11,OpenAI + Anthropic only (no xAI); forecast Jul-Aug 2026 with $72B mid-2026 baseline shown
+LEAP experts (median),revenue,70,,,,related,2026-08-11,https://leap.forecastingresearch.org/reports/wave11,OpenAI + Anthropic only (no xAI); FRI suspects many experts misread the question
+LEAP public (median),revenue,41,,,,related,2026-08-11,https://leap.forecastingresearch.org/reports/wave11,OpenAI + Anthropic only (no xAI)
+Anthropic (company target),revenue,26,,,,component,2025-10,https://www.tomshardware.com/tech-industry/anthropic-targets-gigantic-usd26-billion-in-revenue-by-the-end-of-2026-eye-watering-sum-is-more-than-double-openais-projected-2025-earnings,Anthropic alone; headline target as reported; verify the underlying Reuters figure

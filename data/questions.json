@@ -1,0 +1,40 @@
+{
+  "_note": "Baselines and crowd medians observed on forecast2026.ai and its /api/median-max endpoint on 27 Nov 2026 (survey closed 25 Jan 2026). 'scale' and 'norm_width' are this project's assumptions for scoring individuals who are not on the official leaderboard; replace norm_width with AI Digest's published median 80% CI widths when the 2026 methodology is released.",
+  "questions": [
+    {"id": "metr_doubling", "api_id": "METR 50pct Time Horizon", "title": "METR time-horizon doubling time", "unit": "months", "higher_is_faster": false,
+     "baseline": 4.7, "crowd_median": 4.55, "crowd_n": 642, "scale": "log", "norm_width": 0.69,
+     "resolution_rule": "Best-fit doubling time for METR-HRS frontier models as of 31 Dec 2026 (survey methodology)."},
+    {"id": "frontiermath_t4", "api_id": "FrontierMath Tier 4", "title": "FrontierMath Tier 4 best score", "unit": "%", "higher_is_faster": true,
+     "baseline": 31.3, "crowd_median": 62, "crowd_n": 610, "scale": "logit", "norm_width": 1.5,
+     "resolution_rule": "Best reported FrontierMath Tier 4 score as of 31 Dec 2026."},
+    {"id": "remote_labor_index", "api_id": "Remote Labor Index", "title": "Remote Labor Index best score", "unit": "%", "higher_is_faster": true,
+     "baseline": 3.75, "crowd_median": 18, "crowd_n": 593, "scale": "logit", "norm_width": 1.5,
+     "resolution_rule": "Best reported Remote Labor Index score as of 31 Dec 2026."},
+    {"id": "openai_proof_qa", "api_id": "OpenAI-Proof Q and A", "title": "OpenAI-Proof Q&A best score", "unit": "%", "higher_is_faster": true,
+     "baseline": 8, "crowd_median": 30, "crowd_n": 579, "scale": "logit", "norm_width": 1.5,
+     "resolution_rule": "Best reported OpenAI-Proof Q&A score as of 31 Dec 2026; ambiguous if no 2026 results are published."},
+    {"id": "gsobench", "api_id": "GSOBench", "title": "GSOBench best score", "unit": "%", "higher_is_faster": true,
+     "baseline": 26.5, "crowd_median": 60, "crowd_n": 559, "scale": "logit", "norm_width": 1.5,
+     "resolution_rule": "Best reported GSOBench score as of 31 Dec 2026."},
+    {"id": "eci", "api_id": "Epoch Capabilities Index", "title": "Epoch Capabilities Index top score", "unit": "ECI", "higher_is_faster": true,
+     "baseline": 154, "crowd_median": 170, "crowd_n": 547, "scale": "linear", "norm_width": 20,
+     "resolution_rule": "Highest ECI score reported by Epoch AI as of 31 Dec 2026."},
+    {"id": "revenue", "api_id": "AI Lab Annualized Revenues 2026", "title": "OpenAI + Anthropic + xAI annualized revenue, Dec 2026", "unit": "$B", "higher_is_faster": true,
+     "baseline": 30.8, "crowd_median": 100, "crowd_n": 557, "scale": "log", "norm_width": 1.1,
+     "resolution_rule": "Sum of December 2026 annualized revenues (monthly x 12) of OpenAI, Anthropic and xAI, from reliable reporting."},
+    {"id": "public_attention", "api_id": "Public attention 2026", "title": "Americans naming AI/technology the most important problem (Gallup)", "unit": "%", "higher_is_faster": true,
+     "baseline": 0.44, "crowd_median": 1.5, "crowd_n": 565, "scale": "logit", "norm_width": 1.5,
+     "resolution_rule": "Average of the latest four months of Gallup 'most important problem' = advancement of computers/technology, as of 31 Dec 2026 (* counts as 0.25%)."},
+    {"id": "metr_uplift", "api_id": "METR Uplift Study", "title": "METR developer uplift multiple", "unit": "x", "higher_is_faster": true,
+     "baseline": 0.84, "crowd_median": 1.4, "crowd_n": 553, "scale": "log", "norm_width": 0.7,
+     "resolution_rule": "Speedup multiple in METR's 2026 developer productivity (uplift) study."},
+    {"id": "yougov_net", "api_id": "AI Societal Effects", "title": "YouGov net sentiment: AI benefits minus drawbacks", "unit": "pp", "higher_is_faster": true,
+     "baseline": -11, "crowd_median": -15, "crowd_n": 549, "scale": "linear", "norm_width": 15,
+     "resolution_rule": "Net benefits-minus-drawbacks in the latest 2026 YouGov US poll."}
+  ],
+  "background": [
+    {"id": "hlmi_year", "api_id": "hlmi-years", "title": "Year of 50% chance of HLMI", "crowd_median": 2031, "crowd_n": 491},
+    {"id": "hlmi_risk", "api_id": "hlmi-risk", "title": "P(extremely negative HLMI impact)", "unit": "%", "crowd_median": 30, "crowd_n": 478},
+    {"id": "experience", "api_id": "experience", "title": "Years of AI experience", "crowd_median": 2, "crowd_n": 470}
+  ]
+}

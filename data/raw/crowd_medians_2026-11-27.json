@@ -1,0 +1,67 @@
+{
+ "metr_doubling": {
+  "median": 4.55,
+  "max": 6.5,
+  "count": 642
+ },
+ "frontiermath_t4": {
+  "median": 62,
+  "max": 100,
+  "count": 610
+ },
+ "remote_labor_index": {
+  "median": 18,
+  "max": 50,
+  "count": 593
+ },
+ "openai_proof_qa": {
+  "median": 30,
+  "max": 70,
+  "count": 579
+ },
+ "gsobench": {
+  "median": 60,
+  "max": 100,
+  "count": 559
+ },
+ "eci": {
+  "median": 170,
+  "max": 197,
+  "count": 547
+ },
+ "revenue": {
+  "median": 100,
+  "max": 195,
+  "count": 557
+ },
+ "public_attention": {
+  "median": 1.5,
+  "max": 6,
+  "count": 565
+ },
+ "metr_uplift": {
+  "median": 1.4,
+  "max": 2.8,
+  "count": 553
+ },
+ "yougov_net": {
+  "median": -15,
+  "max": 8,
+  "count": 549
+ },
+ "hlmi_year": {
+  "median": 2031,
+  "max": 2042,
+  "count": 491
+ },
+ "hlmi_risk": {
+  "median": 30,
+  "max": 100,
+  "count": 478
+ },
+ "experience": {
+  "median": 2,
+  "max": 10,
+  "count": 470
+ }
+}
