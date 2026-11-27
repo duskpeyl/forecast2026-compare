@@ -12,6 +12,9 @@ Start of 2026: 4.7 | Trend baseline: 4.7 | Manifold now: 3.72 | Resolution: pend
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 4.55 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 4.6 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 2.5 |  | 2026-01-25 | exact | yes |
+| superforecaster | Peter Wildeford | 4.98 |  | 2026-01-25 | exact | yes |
 
 ### FrontierMath Tier 4 best score (%)
 Start of 2026: 31.3 | Trend baseline: none | Manifold now: resolved ≥90% | Resolution: pending
@@ -19,6 +22,9 @@ Start of 2026: 31.3 | Trend baseline: none | Manifold now: resolved ≥90% | Res
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 62 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 67 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 94 |  | 2026-01-25 | exact | yes |
+| superforecaster | Peter Wildeford | 61 |  | 2026-01-25 | exact | yes |
 
 ### Remote Labor Index best score (%)
 Start of 2026: 3.75 | Trend baseline: none | Manifold now: 48.00 | Resolution: pending
@@ -26,6 +32,9 @@ Start of 2026: 3.75 | Trend baseline: none | Manifold now: 48.00 | Resolution: p
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 18 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 21 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 87 |  | 2026-01-25 | exact | yes |
+| superforecaster | Peter Wildeford | 11 |  | 2026-01-25 | exact | yes |
 
 ### OpenAI-Proof Q&A best score (%)
 Start of 2026: 8 | Trend baseline: none | Manifold now: 5.96 | Resolution: pending
@@ -33,6 +42,9 @@ Start of 2026: 8 | Trend baseline: none | Manifold now: 5.96 | Resolution: pendi
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 30 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 33 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 92 |  | 2026-01-25 | exact | yes |
+| superforecaster | Peter Wildeford | 29 |  | 2026-01-25 | exact | yes |
 
 ### GSOBench best score (%)
 Start of 2026: 26.5 | Trend baseline: none | Manifold now: 93.92 | Resolution: pending
@@ -40,6 +52,9 @@ Start of 2026: 26.5 | Trend baseline: none | Manifold now: 93.92 | Resolution: p
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 60 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 73 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 90 |  | 2026-01-25 | exact | yes |
+| superforecaster | Peter Wildeford | 65 |  | 2026-01-25 | exact | yes |
 
 ### Epoch Capabilities Index top score (ECI)
 Start of 2026: 154 | Trend baseline: 169.5 | Manifold now: 177.00 | Resolution: pending
@@ -47,7 +62,10 @@ Start of 2026: 154 | Trend baseline: 169.5 | Manifold now: 177.00 | Resolution: 
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 170 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 169 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 178 |  | 2026-01-25 | exact | yes |
 | researcher | Ajeya Cotra | 169 |  | 2026-01-14 | exact | yes |
+| superforecaster | Peter Wildeford | 167 |  | 2026-01-25 | exact | yes |
 
 ### OpenAI + Anthropic + xAI annualized revenue, Dec 2026 ($B)
 Start of 2026: 30.8 | Trend baseline: 199.2 | Manifold now: 203.70 | Resolution: pending
@@ -58,9 +76,12 @@ Start of 2026: 30.8 | Trend baseline: 199.2 | Manifold now: 203.70 | Resolution:
 | aggregate | Survey crowd median | 100 |  | 2026-01-25 | exact | yes |
 | expert_panel | LEAP experts (median) | 70 |  | 2026-08-11 | related | no |
 | lab | Anthropic (company target) | 26 |  | 2025-10-15 | component | no |
+| none | Bayesian (Manifold) | 107 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 555 |  | 2026-01-25 | exact | yes |
 | researcher | Ajeya Cotra | 110 | 60 to 300 (p20-p80) | 2026-01-14 | exact | no |
 | researcher | Ajeya Cotra | 150 | 60 to 300 (p20-p80) | 2026-02-18 | exact | yes |
 | superforecaster | LEAP superforecasters (median) | 90 |  | 2026-08-11 | related | no |
+| superforecaster | Peter Wildeford | 121.6 |  | 2026-01-25 | exact | yes |
 
 ### Americans naming AI/technology the most important problem (Gallup) (%)
 Start of 2026: 0.44 | Trend baseline: 0.72 | Manifold now: 1.32 | Resolution: pending
@@ -68,7 +89,10 @@ Start of 2026: 0.44 | Trend baseline: 0.72 | Manifold now: 1.32 | Resolution: pe
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 1.5 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 1.35 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 3 |  | 2026-01-25 | exact | yes |
 | researcher | Ajeya Cotra | 2 | 1 to 7 (p20-p80) | 2026-01-14 | approximate | no |
+| superforecaster | Peter Wildeford | 1.5 |  | 2026-01-25 | exact | yes |
 
 ### METR developer uplift multiple (x)
 Start of 2026: 0.84 | Trend baseline: none | Manifold now: 3.04 | Resolution: pending
@@ -76,6 +100,9 @@ Start of 2026: 0.84 | Trend baseline: none | Manifold now: 3.04 | Resolution: pe
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 1.4 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 1.45 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 1.2 |  | 2026-01-25 | exact | yes |
+| superforecaster | Peter Wildeford | 1.3 |  | 2026-01-25 | exact | yes |
 
 ### YouGov net sentiment: AI benefits minus drawbacks (pp)
 Start of 2026: -11 | Trend baseline: none | Manifold now: -6.70 | Resolution: pending
@@ -83,7 +110,10 @@ Start of 2026: -11 | Trend baseline: none | Manifold now: -6.70 | Resolution: pe
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | -15 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | -17 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | -5 |  | 2026-01-25 | exact | yes |
 | researcher | Ajeya Cotra | 4 | -10 to 8 (p20-p80) | 2026-01-14 | related | no |
+| superforecaster | Peter Wildeford | -15 |  | 2026-01-25 | exact | yes |
 
 ## 2. H4: crowd median vs simple baselines
 
@@ -91,7 +121,7 @@ Waiting for resolutions (`data/resolutions.csv`).
 
 ## 3. Published forecasts: direction, accuracy, calibration
 
-12 eligible forecasts recorded; waiting for resolutions.
+42 eligible forecasts recorded; waiting for resolutions.
 
 ## 4. H3: official 2026 leaderboard by group
 
@@ -101,7 +131,7 @@ Leaderboard not published yet (`python scripts/fetch.py`).
 
 Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descriptive only.
 
-413 forecasters, 132 named, 17 categorized.
+413 forecasters, 132 named, 18 categorized.
 
 | Group | Forecaster | Rank | Score per Q | Qs |
 |---|---|---|---|---|
@@ -114,6 +144,7 @@ Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descr
 | none | Nathan Labenz | 23 | 0.15 | 10 |
 | researcher | Buck Shlegeris | 35 | 0.14 | 10 |
 | researcher | Daniel Kokotajlo | 41 | 0.13 | 10 |
+| none | jim (Manifold) | 76 | 0.10 | 10 |
 | none | Anton Troynikov | 82 | 0.11 | 8 |
 | researcher | Alex Mallen | 87 | 0.09 | 10 |
 | none | Tamay Besiroglu | 94 | 0.14 | 6 |
@@ -125,6 +156,6 @@ Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descr
 
 | Group | n | Mean score per Q |
 |---|---|---|
-| none | 6 | 0.04 |
+| none | 7 | 0.05 |
 | researcher | 10 | 0.14 |
 | superforecaster | 1 | 0.17 |

@@ -12,6 +12,9 @@ Start of 2026: 4.7 | Trend baseline: 4.7 | Manifold now: 3.72 | Resolution: pend
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 4.55 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 4.6 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 2.5 |  | 2026-01-25 | exact | yes |
+| superforecaster | Peter Wildeford | 4.98 |  | 2026-01-25 | exact | yes |
 
 ### OpenAI-Proof Q&A best score (%)
 Start of 2026: 8 | Trend baseline: none | Manifold now: 5.96 | Resolution: pending
@@ -19,6 +22,9 @@ Start of 2026: 8 | Trend baseline: none | Manifold now: 5.96 | Resolution: pendi
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 30 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 33 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 92 |  | 2026-01-25 | exact | yes |
+| superforecaster | Peter Wildeford | 29 |  | 2026-01-25 | exact | yes |
 
 ### Americans naming AI/technology the most important problem (Gallup) (%)
 Start of 2026: 0.44 | Trend baseline: 0.72 | Manifold now: 1.32 | Resolution: pending
@@ -26,7 +32,10 @@ Start of 2026: 0.44 | Trend baseline: 0.72 | Manifold now: 1.32 | Resolution: pe
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 1.5 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | 1.35 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | 3 |  | 2026-01-25 | exact | yes |
 | researcher | Ajeya Cotra | 2 | 1 to 7 (p20-p80) | 2026-01-14 | approximate | no |
+| superforecaster | Peter Wildeford | 1.5 |  | 2026-01-25 | exact | yes |
 
 ### YouGov net sentiment: AI benefits minus drawbacks (pp)
 Start of 2026: -11 | Trend baseline: none | Manifold now: -6.70 | Resolution: pending
@@ -34,7 +43,10 @@ Start of 2026: -11 | Trend baseline: none | Manifold now: -6.70 | Resolution: pe
 | Group | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | -15 |  | 2026-01-25 | exact | yes |
+| none | Bayesian (Manifold) | -17 |  | 2026-01-25 | exact | yes |
+| none | jim (Manifold) | -5 |  | 2026-01-25 | exact | yes |
 | researcher | Ajeya Cotra | 4 | -10 to 8 (p20-p80) | 2026-01-14 | related | no |
+| superforecaster | Peter Wildeford | -15 |  | 2026-01-25 | exact | yes |
 
 ## 2. H4: crowd median vs simple baselines
 
@@ -42,7 +54,7 @@ Waiting for resolutions (`data/resolutions.csv`).
 
 ## 3. Published forecasts: direction, accuracy, calibration
 
-4 eligible forecasts recorded; waiting for resolutions.
+16 eligible forecasts recorded; waiting for resolutions.
 
 ## 4. H3: official 2026 leaderboard by group
 
@@ -52,7 +64,7 @@ Leaderboard not published yet (`python scripts/fetch.py`).
 
 Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descriptive only.
 
-413 forecasters, 132 named, 17 categorized.
+413 forecasters, 132 named, 18 categorized.
 
 | Group | Forecaster | Rank | Score per Q | Qs |
 |---|---|---|---|---|
@@ -65,6 +77,7 @@ Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descr
 | none | Nathan Labenz | 23 | 0.15 | 10 |
 | researcher | Buck Shlegeris | 35 | 0.14 | 10 |
 | researcher | Daniel Kokotajlo | 41 | 0.13 | 10 |
+| none | jim (Manifold) | 76 | 0.10 | 10 |
 | none | Anton Troynikov | 82 | 0.11 | 8 |
 | researcher | Alex Mallen | 87 | 0.09 | 10 |
 | none | Tamay Besiroglu | 94 | 0.14 | 6 |
@@ -76,6 +89,6 @@ Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descr
 
 | Group | n | Mean score per Q |
 |---|---|---|
-| none | 6 | 0.04 |
+| none | 7 | 0.05 |
 | researcher | 10 | 0.14 |
 | superforecaster | 1 | 0.17 |

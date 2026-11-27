@@ -29,7 +29,7 @@ Find **everyone** who publicly posted numeric forecasts for any of the 10 survey
 ## Rules
 
 - **Record every candidate**, usable or not, with the reason for any exclusion (no numbers, posted after the close, unrelated question, no date).
-- `made_on` = the date the forecast was published. After 25 Jan 2026: record it, but status `excluded_post_close`.
+- `made_on` = the date the forecast was published. (Amended 27 Nov 2026, after the sweep: survey share cards count as made before close whatever the posting date; see PREREGISTRATION.md Deviations log.) After 25 Jan 2026: record it, but status `excluded_post_close`.
 - `comparability`: `exact` (states it is their survey answer, or the same quantity, date and resolution source), `approximate` (same quantity, different date or definition), `related` (similar but different quantity).
 - **Archive:** look up an existing Wayback snapshot (`http://archive.org/wayback/available?url=<url>&timestamp=20260125`). Never trigger a new capture.
 - **No categorising.** Record evidence of the person's affiliation as of 25 Jan 2026 (URL) so the labellers can apply the rules. Do not judge whether someone is a skeptic, superforecaster and so on.
