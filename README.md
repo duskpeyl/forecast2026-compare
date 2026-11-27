@@ -69,3 +69,7 @@ To add a published forecast: add a row to `data/forecasts.csv` with the real `ma
 - Category labels for real people are hand-assigned. `confidence` and `todo` columns flag the ones to verify.
 - Leaderboard names only cover people who opted in, so categories may be sparse, especially lab staff and skeptics.
 - Manifold medians come from bucketed multiple-choice markets (open buckets get one typical bucket width).
+
+## Outside timestamp
+
+`PREREGISTRATION.md` at commit `08d63eb` was published as a secret GitHub gist on 27 Nov 2026 20:19 UTC, with sha256 hashes of the data, protocol and scripts: https://gist.github.com/duskpeyl/364e65d9ab8768f1be61c5803df1714b. The gist's copy was checked against the committed file (same sha256). Later changes go in the Deviations log and need a new gist revision to be timestamped.
