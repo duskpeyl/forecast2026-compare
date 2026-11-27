@@ -4,13 +4,13 @@ LEAP superforecasters (median),superforecaster,Forecasting Research Institute LE
 LEAP experts (median),expert_panel,Forecasting Research Institute LEAP panel (n=191),,LEAP Wave 11 report,high,
 LEAP public (median),aggregate,Forecasting Research Institute LEAP panel (n=625),,LEAP Wave 11 report,high,
 Anthropic (company target),lab_exec,Anthropic leadership / company plan,,reported company target,medium,Verify the Reuters source text; component of the revenue sum only
-Dan Schwarz,superforecaster,"FutureSearch CEO, ex-Metaculus",Dan Schwarz,named by user,high,No public 2026 survey numbers found yet; check the leaderboard and his posts
-Peter Wildeford,superforecaster,IAPS; top-ranked forecaster,Peter Wildeford,2025 leaderboard #14,medium,Look for his posted 2026 forecasts
-Eli Lifland,superforecaster,"AI Futures Project; Samotsvety",,"anonymous on leaderboard by pre-commitment",high,Not scoreable from the leaderboard
-Ramez Naam,skeptic,"Author/investor; argues against imminent takeoff",Ramez Naam,named by user; Noahpinion guest post,medium,No numeric survey forecasts found yet
+Dan Schwarz,superforecaster,"FutureSearch CEO, ex-Metaculus",Dan Schwarz,named by user,high,Verify a rule-4 credential; else researcher (FutureSearch). No public 2026 numbers found yet
+Peter Wildeford,superforecaster,IAPS; top-ranked forecaster,Peter Wildeford,2025 leaderboard #14,medium,Verify a rule-4 credential (GJ / Samotsvety / Metaculus top 100); else researcher (IAPS)
+Eli Lifland,superforecaster,AI Futures Project; Samotsvety,,anonymous on leaderboard by pre-commitment,high,Not scoreable from the leaderboard
+Ramez Naam,skeptic,Author/investor; argues against imminent takeoff,Ramez Naam,named by user; Noahpinion guest post,medium,No numeric survey forecasts found yet
 Gary Marcus,skeptic,NYU emeritus; AI critic,Gary Marcus,public skeptic,high,Qualitative 2026 predictions only so far
-Ajeya Cotra,researcher,Planned Obsolescence author (ex-Open Philanthropy),Ajeya;Ajeya Cotra,AI predictions for 2026 post,medium,Check current employer
-Daniel Kokotajlo,lab_employee_former,"AI Futures Project; ex-OpenAI",Daniel Kokotajlo,public bio,high,
+Ajeya Cotra,researcher,Planned Obsolescence author (ex-Open Philanthropy),Ajeya;Ajeya Cotra,AI predictions for 2026 post,medium,Check employer on 25 Jan 2026
+Daniel Kokotajlo,lab_employee_former,AI Futures Project; ex-OpenAI,Daniel Kokotajlo,public bio,high,
 Jonas Vollmer,researcher,AI Futures Project,Jonas Vollmer,AI Futures blog,high,
 Thomas Larsen,researcher,AI Futures Project,Thomas Larsen,AI Futures blog,high,
 Ryan Greenblatt,researcher,Redwood Research,Ryan Greenblatt,public bio,medium,
@@ -19,9 +19,9 @@ Alex Mallen,researcher,Redwood Research,Alex Mallen,public bio,low,verify
 Nikola Jurkovic,researcher,METR,Nikola Jurkovic,public bio,low,verify
 Josh You,researcher,Epoch AI,Josh You,public bio,medium,
 Jaime Sevilla,researcher,Epoch AI,Jaime Sevilla,public bio,high,
-Tamay Besiroglu,lab_exec,"Mechanize co-founder (ex-Epoch AI)",Tamay Besiroglu,public bio,medium,Startup exec rather than frontier lab
-Nathan Labenz,researcher,Cognitive Revolution podcast,Nathan Labenz,public bio,medium,
-Steve Newman,researcher,Writer (Second Thoughts); Writely/Google Docs co-founder,Steve Newman,public bio,medium,
-Nathan Young,superforecaster,Forecaster,Nathan Young,public bio,low,verify
-Eugene Cheah,lab_exec,Featherless AI CEO,Eugene Cheah (@picocreator),public bio,low,Small lab; verify
-Anton Troynikov,lab_exec,Chroma co-founder,Anton Troynikov,public bio,low,Not a frontier lab; verify
+Tamay Besiroglu,other,Mechanize co-founder (ex-Epoch AI),Tamay Besiroglu,public bio,medium,Mechanize is not a frontier model lab under rule 1; verify
+Nathan Labenz,other,Cognitive Revolution podcast,Nathan Labenz,public bio,medium,Podcast host; not a rule-5 org
+Steve Newman,other,Writer (Second Thoughts); Writely/Google Docs co-founder,Steve Newman,public bio,medium,Writer; rule 5 only if employed by a research org
+Nathan Young,other,Forecaster,Nathan Young,public bio,low,No verified superforecaster credential (rule 4); verify
+Eugene Cheah,other,Featherless AI CEO,Eugene Cheah (@picocreator),public bio,low,Featherless AI below rule-1 threshold; verify
+Anton Troynikov,other,Chroma co-founder,Anton Troynikov,public bio,low,Chroma does not build frontier models

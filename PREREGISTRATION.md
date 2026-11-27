@@ -1,0 +1,91 @@
+# Pre-registration: do forecaster groups differ on 2026 AI progress?
+
+**Registered:** 27 Nov 2026, before the official resolutions and the 2026 leaderboard are published. Registration is the git commit containing this file; publishing its hash or a public copy gives an outside timestamp.
+**Data:** 2026 AI Forecasting Survey (forecast2026.ai, closed 25 Jan 2026), published forecasts in `data/forecasts.csv`, and the official 2026 leaderboard when released.
+**Changes after registration** go in the Deviations log at the bottom, with date and reason. Nothing above it is edited.
+
+## 0. What was already known at registration
+
+Several outcomes are partly known, so tests on them are not fully confirmatory:
+- **Revenue:** Anthropic's run-rate was reported above $65B (Aug 2026). The Manifold mirror's median is about $204B against the crowd's $100B.
+- **FrontierMath Tier 4:** the Manifold mirror resolved to "≥90%" on 10 Sep 2026.
+- **Remote Labor Index, GSOBench, METR uplift, ECI:** Manifold medians (48%, 94%, 3.0x, 177) are well above the crowd medians.
+- **2025 leaderboard:** scores already seen by the analyst, so the 2025 analysis is exploratory only.
+
+Hypotheses touching these questions are tagged **[partly known]**.
+
+## 1. Questions
+
+The 10 survey questions in `data/questions.json`. Benchmark questions: `metr_doubling`, `frontiermath_t4`, `remote_labor_index`, `openai_proof_qa`, `gsobench`, `eci`. Other questions: `revenue`, `public_attention`, `metr_uplift`, `yougov_net`. Resolutions are AI Digest's official values; any disagreement is logged, not substituted. Questions AI Digest resolves as ambiguous are dropped.
+
+## 2. Which forecasts count
+
+1. Made on or before **25 Jan 2026**, the survey close (`made_on`). Later forecasts and post-close edits are excluded from primary analyses, e.g. Ajeya Cotra's 18 Feb revision of revenue from $110B to $150B.
+2. Numeric, with a median or point value.
+3. `comparability` is `exact`. `approximate` is used in sensitivity analysis S1 only. `related` and `component` are never scored.
+4. Source archived (`archive_url`), with a snapshot dated before close where one exists.
+5. One forecast per person per question: the latest one meeting rule 1.
+
+## 3. Categories (one per person)
+
+Status is judged as of 25 Jan 2026 from public bios, LinkedIn or org pages. Where several apply, the first matching rule wins:
+
+1. **lab_exec**: founder, C-suite or VP-level at a frontier lab (OpenAI, Anthropic, Google DeepMind, xAI, Meta AI, Mistral, DeepSeek, or an AI company with over $1B valuation building its own models).
+2. **lab_employee**: any other employee of those labs.
+3. **skeptic**: a public, dated statement before 25 Jan 2026 that human-level AI is more than 15 years away, or that LLM progress has plateaued or is a bubble.
+4. **superforecaster**: Good Judgment superforecaster, Samotsvety member, or top 100 on Metaculus or GJ Open. A good 2025 AI Digest rank does **not** count, because that would make the label depend on the outcome being studied. It is used in the persistence analysis (section 6) instead.
+5. **researcher**: works at an AI safety, evaluations, policy or forecasting organization (e.g. Epoch, METR, Redwood, AI Futures Project, Apollo, FAR, IAPS, RAND, Open Philanthropy).
+6. **lab_employee_former**: no rule above applies, but previously worked at a frontier lab.
+7. **other**: everyone else.
+
+For the primary tests, **lab = lab_exec + lab_employee**.
+
+**Blind labelling.** 2026 leaderboard names are exported without scores (`python scripts/label_names.py`). Two coders label them independently, then disagreements are resolved and the labels locked (`labels/LOCKED`). Scores by category stay hidden until the lock exists. Agreement is reported as Cohen's kappa.
+
+## 4. Hypotheses and primary analyses
+
+Signed error is measured on the question's scale (log, logit or linear), divided by `norm_width`, and oriented so that **positive = more AI progress forecast than happened (bullish)**. For METR doubling time, a shorter doubling time counts as more progress.
+
+- **H1 (direction): lab forecasters are more bullish on benchmarks than superforecasters.** Mean signed benchmark error, lab minus superforecaster, > 0. [partly known]
+- **H2 (direction): skeptics are bearish on benchmarks.** Skeptics' mean signed benchmark error < 0, and below the survey crowd median's. [partly known]
+- **H3 (accuracy): no group beats the other named forecasters.** For each primary group (lab, superforecaster, skeptic, researcher): mean official score per answered question, minus that of all other named forecasters. Null: zero difference. Two-sided.
+- **H4 (baselines): the survey crowd median beats the simple baselines.** Its normalized error is below the no-change baseline on all questions, and below the trend baseline (`trend_baseline`, fixed in this registration) on the questions that have one (`metr_doubling`, `eci`, `revenue`, `public_attention`). Reported per question; no single test.
+
+Data for H1–H2: per-person predictions. If the 2026 leaderboard publishes the predictions of named forecasters, those are used. Otherwise only published forecasts are used, and H1–H2 are expected to be **underpowered and reported descriptively**. H3 uses AI Digest's official per-question scores.
+
+## 5. Statistics
+
+- Unit of analysis is the person. Per-person values are averaged over the questions they answered. Missing questions are not imputed and summed totals are not compared.
+- Group difference: 95% bootstrap confidence interval (10,000 resamples of people within groups, seed 20261127). Two-sided permutation p-value (10,000 label shuffles).
+- Holm correction across the H3 group tests. H1 and H2 are each a single pre-specified test.
+- A group with fewer than **3 people** is reported descriptively, not tested. Power at small n is very low: with 3 vs 3 the smallest achievable one-sided p for H1 is 0.05, and with 3 skeptics the smallest for H2 is 0.125. Below roughly 6 per group, H1 and H2 are read as estimates with intervals, not as significance tests.
+- Calibration expects each interval to contain the resolution at its nominal rate (p10-p90 = 80%, p20-p80 = 60%) and compares observed hits with the expected count.
+- Questions are strongly correlated: they mostly measure one thing, the pace of AI in 2026. Results are read as one year's evidence and not generalised.
+
+## 6. Secondary and exploratory analyses
+
+- **Skill persistence (secondary, confirmatory):** for named people on both the 2025 and 2026 leaderboards, Spearman correlation between their 2025 and 2026 mean score per answered question. Hypothesis: positive. One-sided permutation test.
+- **Calibration:** share of resolutions inside each forecaster's stated interval, compared with nominal coverage. Tested only if 20 or more intervals exist; descriptive otherwise.
+- Signed error per question, by group.
+- Superforecaster vs expert vs public results from FRI's LEAP panel (revenue, a related question).
+- 2025 backtest with the same categories (not blind).
+
+## 7. Sensitivity analyses
+
+- **S1:** also include `approximate` forecasts.
+- **S2:** `norm_width` × 0.5 and × 2. If AI Digest publishes median CI widths, those replace the placeholders as the primary value; the placeholders become a sensitivity analysis.
+- **S3:** include post-close edits.
+- **S4:** merge `lab_employee_former` into lab.
+- **S5:** a version of H3 that drops the questions tagged [partly known].
+
+## 8. Selection and reporting
+
+- For each category, report how many people were searched for, how many were found with usable forecasts, and how many matched on the leaderboard.
+- Named leaderboard forecasters opted in. The results describe them, not their professions as a whole.
+- All primary results are reported whatever their direction.
+
+## Deviations log
+
+| Date | Change | Reason |
+|---|---|---|
+| | | |
