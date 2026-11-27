@@ -9,7 +9,7 @@ Categories (`category` column in `data/forecasters.csv`; add new ones freely):
 | `lab_exec` | Founders/executives of AI labs, incl. company targets and projections |
 | `lab_employee` / `lab_employee_former` | Current or former frontier-lab staff |
 | `superforecaster` | Track-record forecasters and forecasting groups (e.g. FRI's LEAP superforecasters) |
-| `skeptic` | Public AI skeptics (Gary Marcus, Ramez Naam, ...) |
+| `skeptic` | Self-described AI skeptics (public statement before 25 Jan 2026), found by blind labelling of leaderboard names |
 | `researcher` | Safety, evals and forecasting researchers (Epoch, METR, Redwood, AI Futures, ...) |
 | `expert_panel` | Group medians from expert panels |
 | `aggregate` | Crowd baselines (survey median, LEAP public) |
@@ -59,7 +59,7 @@ To add a published forecast: add a row to `data/forecasts.csv` with the real `ma
 
 - 2026 leaderboard: not published (HTTP 404).
 - Published forecasts recorded: survey crowd median (10 questions); Ajeya Cotra (ECI and revenue exact, Gallup approximate; her post-close revenue edit is excluded); LEAP groups and Anthropic target (related or component, never scored).
-- **Not found yet:** survey-comparable numbers from Dan Schwarz, Ramez Naam, Gary Marcus, or any current frontier-lab exec or employee. Most likely route: their names on the 2026 leaderboard, if they opted in. Placeholders are in `forecasters.csv`.
+- **Not found yet:** survey-comparable numbers from Dan Schwarz or any current frontier-lab exec or employee. Most likely route: their names on the 2026 leaderboard, if they opted in. Placeholders are in `forecasters.csv`.
 - Manifold mirror now (late, not pre-registered): revenue ~$204B vs crowd $100B; RLI ~48% vs 18%; GSOBench ~94% vs 60%; ECI ~177 vs 170; METR doubling ~3.7 vs 4.55 months; uplift ~3.0x vs 1.4x. The FrontierMath Tier 4 market resolved to ≥90% on 10 Sep 2026 (Manifold's resolution, not the official one). The OpenAI-Proof Q&A market sits mostly on "<10%" (if OpenAI publishes no 2026 result, the question resolves as ambiguous).
 - 2025 backtest: exploratory only (categories assigned after seeing scores).
 

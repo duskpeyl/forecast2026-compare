@@ -32,7 +32,7 @@ Status is judged as of 25 Jan 2026 from public bios, LinkedIn or org pages. Wher
 
 1. **lab_exec**: founder, C-suite or VP-level at a frontier lab (OpenAI, Anthropic, Google DeepMind, xAI, Meta AI, Mistral, DeepSeek, or an AI company with over $1B valuation building its own models).
 2. **lab_employee**: any other employee of those labs.
-3. **skeptic**: a public, dated statement before 25 Jan 2026 that human-level AI is more than 15 years away, or that LLM progress has plateaued or is a bubble.
+3. **skeptic** (self-described): before 25 Jan 2026 the person publicly called themselves a skeptic (or sceptic) about AI capabilities, progress, timelines or hype, e.g. "AI skeptic", "AGI skeptic", "LLM skeptic", "skeptical of short timelines". The statement must be dated and archived (`evidence_url`, `evidence_date`). Skepticism only about AI risk ("doom skeptic") does not count: it is a different claim, often held together with bullish views on capabilities. Coders look for the self-description in bios and posts; they do not judge whether someone's views are skeptical. Skeptics come only from the blind labelling of leaderboard names, not from a hand-picked list.
 4. **superforecaster**: Good Judgment superforecaster, Samotsvety member, or top 100 on Metaculus or GJ Open. A good 2025 AI Digest rank does **not** count, because that would make the label depend on the outcome being studied. It is used in the persistence analysis (section 6) instead.
 5. **researcher**: works at an AI safety, evaluations, policy or forecasting organization (e.g. Epoch, METR, Redwood, AI Futures Project, Apollo, FAR, IAPS, RAND, Open Philanthropy).
 6. **lab_employee_former**: no rule above applies, but previously worked at a frontier lab.
@@ -51,7 +51,7 @@ Signed error is measured on the question's scale (log, logit or linear), divided
 - **H3 (accuracy): no group beats the other named forecasters.** For each primary group (lab, superforecaster, skeptic, researcher): mean official score per answered question, minus that of all other named forecasters. Null: zero difference. Two-sided.
 - **H4 (baselines): the survey crowd median beats the simple baselines.** Its normalized error is below the no-change baseline on all questions, and below the trend baseline (`trend_baseline`, fixed in this registration) on the questions that have one (`metr_doubling`, `eci`, `revenue`, `public_attention`). Reported per question; no single test.
 
-Data for H1–H2: per-person predictions. If the 2026 leaderboard publishes the predictions of named forecasters, those are used. Otherwise only published forecasts are used, and H1–H2 are expected to be **underpowered and reported descriptively**. H3 uses AI Digest's official per-question scores.
+Data for H1–H2: per-person predictions. If the 2026 leaderboard publishes the predictions of named forecasters, those are used. Otherwise only published forecasts are used, and H1–H2 are expected to be **underpowered and reported descriptively**. Official scores show accuracy, not direction, so if no predictions are published, H2 cannot be tested for leaderboard skeptics and is reported as untestable; H3 still covers them. H3 uses AI Digest's official per-question scores.
 
 ## 5. Statistics
 
@@ -88,4 +88,4 @@ Data for H1–H2: per-person predictions. If the 2026 leaderboard publishes the 
 
 | Date | Change | Reason |
 |---|---|---|
-| | | |
+| 27 Nov 2026 | Rule 3 (skeptic) changed from analyst-judged statements (human-level AI over 15 years away, plateau, bubble) to self-description before close. Hand-picked skeptics (Ramez Naam, Gary Marcus) removed from the roster. H2 data note added. Original wording: commit a53cb5a. | Decided before any 2026 leaderboard data or outside timestamp; self-description removes the analyst's judgement from who counts as a skeptic. |

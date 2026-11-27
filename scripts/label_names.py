@@ -17,7 +17,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LABELS = ROOT / "labels"
 CATEGORIES = {"lab_exec", "lab_employee", "skeptic", "superforecaster", "researcher", "lab_employee_former", "other"}
-FIELDS = ["leaderboard_name", "coder_a", "coder_b", "final_category", "evidence_url", "notes"]
+FIELDS = ["leaderboard_name", "coder_a", "coder_b", "final_category", "evidence_url", "evidence_date", "notes"]
+CLOSE = "2026-01-25"
 
 
 def paths(year):
@@ -53,6 +54,11 @@ def lock(year):
     bad = [r["leaderboard_name"] for r in rows if r["final_category"] not in CATEGORIES]
     if bad:
         sys.exit(f"{len(bad)} rows lack a valid final_category, e.g. {bad[:5]}")
+    # Skeptic is self-described: needs an archived statement dated on or before the survey close (section 3, rule 3).
+    weak = [r["leaderboard_name"] for r in rows if r["final_category"] == "skeptic"
+            and not (r.get("evidence_url") and r.get("evidence_date") and r["evidence_date"] <= CLOSE)]
+    if weak:
+        sys.exit(f"skeptic rows need evidence_url and evidence_date (YYYY-MM-DD, <= {CLOSE}): {weak}")
     lockfile.write_text(json.dumps({"sha256": sha(out), "locked_at": dt.datetime.now().isoformat(timespec="seconds"),
                                     "rows": len(rows)}, indent=1), encoding="utf-8")
     print(f"locked {out.name} ({len(rows)} rows)")
