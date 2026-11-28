@@ -245,6 +245,9 @@ def section_leaderboard_2026(s):
     if labels is None:
         return lines + [f"{len(rows)} forecasters, {len(named)} named. **Scores by group are hidden until labels are locked**: "
                         "run `python scripts/label_names.py`, label blind, then `--lock`.", ""]
+    if s.o.drop_known:
+        lines += ["**S5 is not implemented for H3 yet:** the official scores are per question, but mapping the 2026 leaderboard's "
+                  "question keys to `KNOWN` needs the published format. The numbers below are the primary H3 numbers.", ""]
     lab_rows = list(labels.values())
     kappa = stats.cohen_kappa([r["coder_a"] for r in lab_rows], [r["coder_b"] for r in lab_rows])
     scores = {}

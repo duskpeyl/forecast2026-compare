@@ -14,7 +14,7 @@ Start of 2026: 4.7 | Trend baseline: 4.7 | Manifold now: 3.72 | Resolution: pend
 | aggregate | Survey crowd median | 4.55 |  | 2026-01-25 | exact | yes |
 | none | @WesternMishima | 3 |  | 2026-01-17 | exact | yes |
 | none | @airshaped | 2.5 |  | 2026-01-20 | exact | yes |
-| none | @rohanpaul_ai | 4 |  | 2026-01-21 | exact | yes |
+| none | @rohanpaul_ai | 4 |  | 2026-01-20 | exact | yes |
 | none | @tenobrus | 4 |  | 2026-01-20 | exact | yes |
 | none | Bayesian (Manifold) | 4.6 |  | 2026-01-25 | exact | yes |
 | none | Nathan Labenz | 4.2 |  | 2026-01-24 | exact | yes |
@@ -30,7 +30,7 @@ Start of 2026: 8 | Trend baseline: none | Manifold now: 5.96 | Resolution: pendi
 | aggregate | Survey crowd median | 30 |  | 2026-01-25 | exact | yes |
 | none | @WesternMishima | 45 |  | 2026-01-17 | exact | yes |
 | none | @airshaped | 20 |  | 2026-01-20 | exact | yes |
-| none | @rohanpaul_ai | 50 |  | 2026-01-21 | exact | yes |
+| none | @rohanpaul_ai | 50 |  | 2026-01-20 | exact | yes |
 | none | @tenobrus | 60 |  | 2026-01-20 | exact | yes |
 | none | Bayesian (Manifold) | 33 |  | 2026-01-25 | exact | yes |
 | none | Nathan Labenz | 38 |  | 2026-01-24 | exact | yes |
@@ -46,7 +46,7 @@ Start of 2026: 0.44 | Trend baseline: 0.72 | Manifold now: 1.32 | Resolution: pe
 | aggregate | Survey crowd median | 1.5 |  | 2026-01-25 | exact | yes |
 | none | @WesternMishima | 1.5 |  | 2026-01-17 | exact | yes |
 | none | @airshaped | 35 |  | 2026-01-20 | exact | yes |
-| none | @rohanpaul_ai | 4 |  | 2026-01-21 | exact | yes |
+| none | @rohanpaul_ai | 4 |  | 2026-01-20 | exact | yes |
 | none | @tenobrus | 2 |  | 2026-01-20 | exact | yes |
 | none | Bayesian (Manifold) | 1.35 |  | 2026-01-25 | exact | yes |
 | none | Nathan Labenz | 1.25 |  | 2026-01-24 | exact | yes |
@@ -63,7 +63,7 @@ Start of 2026: -11 | Trend baseline: none | Manifold now: -6.70 | Resolution: pe
 | aggregate | Survey crowd median | -15 |  | 2026-01-25 | exact | yes |
 | none | @WesternMishima | -5 |  | 2026-01-17 | exact | yes |
 | none | @airshaped | -35 |  | 2026-01-20 | exact | yes |
-| none | @rohanpaul_ai | 13 |  | 2026-01-21 | exact | yes |
+| none | @rohanpaul_ai | 13 |  | 2026-01-20 | exact | yes |
 | none | @tenobrus | -12 |  | 2026-01-20 | exact | yes |
 | none | Bayesian (Manifold) | -17 |  | 2026-01-25 | exact | yes |
 | none | Nathan Labenz | -14 |  | 2026-01-24 | exact | yes |
