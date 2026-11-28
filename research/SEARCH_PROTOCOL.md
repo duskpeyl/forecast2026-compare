@@ -43,9 +43,9 @@ One CSV per searcher in `research/sweep_<A|B|C>.csv`:
 
 `status` is `usable` or `excluded_<reason>`. One row per person per question; a candidate with no numbers gets one row with an empty `question_id`.
 
-## Follow-up: X search (28 Nov 2026, signed-in browser)
+## Follow-up: X search (28 Nov 2026, signed-in browser; recorded after the search, not fixed in advance)
 
-Queries: `forecast2026.ai until:2026-03-01`, `"My 2026 AI Forecast"`, `forecast2026 since:2026-01-01 until:2026-04-01`, `"forecasting survey" since:2026-01-10 until:2026-03-01`, `to:aidigest_` (Dec 2025 to Feb 2026), `from:aidigest_` and `from:adambinksmith` (Jan to Feb 2026), and the quotes of AI Digest's 20 and 24 Jan survey posts and Eli Lifland's 17 Jan announcement. Results in `sweep_X.csv`; card images in `evidence/`. Replies to tweets are only partly searchable on X, so more cards may exist.
+Queries: `forecast2026.ai until:2026-03-01`, `"My 2026 AI Forecast"`, `forecast2026 since:2026-01-01 until:2026-04-01`, `"forecasting survey" since:2026-01-10 until:2026-03-01`, `to:aidigest_` (Dec 2025 to Feb 2026), `from:aidigest_` and `from:adambinksmith` (Jan to Feb 2026), and the quotes of AI Digest's 20 and 24 Jan survey posts and Eli Lifland's 17 Jan announcement. Results in `sweep_X.csv`; card images are kept locally and not published (see README). Replies to tweets are only partly searchable on X, so more cards may exist.
 
 ## Search 2: targeted lab-staff and skeptic forecasts (fixed 28 Nov 2026, before running)
 
