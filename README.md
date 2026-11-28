@@ -97,6 +97,8 @@ To add a published forecast, add a row to `data/forecasts.csv` with `made_on` (t
 
 `PREREGISTRATION.md` at commit `08d63eb` was published as a secret GitHub gist on 27 Nov 2026 20:19 UTC, together with sha256 hashes of the data, protocol and scripts: https://gist.github.com/duskpeyl/364e65d9ab8768f1be61c5803df1714b. The gist's copy matches the committed file (same sha256). Later changes to the plan go in the Deviations log and get a new gist revision.
 
+**Commit IDs:** on 28 Nov 2026 the history was rewritten before publication to drop the share-card images and rows naming private individuals. File contents were not otherwise changed, so the gist's commit `08d63eb` is now `29b6b48`; the sha256 of every file listed in the gist's `HASHES.txt` is identical at `29b6b48`.
+
 ## License
 
 Code: MIT (see `LICENSE`). Forecasts, quotes and data belong to their sources, which are linked row by row.
