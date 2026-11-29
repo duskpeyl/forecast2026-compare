@@ -2,11 +2,11 @@
 
 Among the best forecasters of the 2025 AI Forecasting Survey, do those who expected AGI by 2030 forecast 2026 better or worse than those who expected it later? This project follows the 2025 top 100 into the [2026 AI Forecasting Survey](https://forecast2026.ai) (AI Digest and AI Futures Project; [642 people took part](https://x.com/aidigest_/status/2019109214325715416); closed at the end of 25 Jan 2026 Anywhere on Earth, i.e. 26 Jan 12:00 UTC). It also scores the survey's crowd median against simple baselines, and the few forecasts published before the close.
 
-**Status: no scores yet.** The questions resolve on 31 Dec 2026, and AI Digest publishes the official results and leaderboard after that. The timeline labels for the cohort are still to be researched, then locked before the 2026 leaderboard appears.
+**Status: no scores yet.** The questions resolve on 31 Dec 2026, and AI Digest publishes the official results and leaderboard after that. The cohort's timeline labels are still being researched.
 
 **How it guards against hindsight.** The analysis plan, **[PREREGISTRATION.md](PREREGISTRATION.md)**, was registered on 27 Nov 2026, ten months after the survey closed. Some outcomes were already partly visible then; they are listed in the plan's section 0.
 - All commit times are self-reported. The outside evidence is a [GitHub gist](https://gist.github.com/duskpeyl/364e65d9ab8768f1be61c5803df1714b) created 27 Nov 2026 20:19 UTC, its later revisions, and this repository's publication on 28 Nov 2026.
-- Six changes are listed in the plan's Deviations log: four before the gist and two after it (see [Verifying the timestamp](#verifying-the-timestamp)).
+- Later changes are in the plan's Deviations log; [Verifying the timestamp](#verifying-the-timestamp) says which the gist covers.
 
 ## Hypotheses
 
@@ -22,7 +22,7 @@ Individual survey answers are private. AI Digest publishes only the crowd median
 - **Cohort** (`data/top100_2025.csv`): ranks 1-100 on the 2025 leaderboard. 51 are named; the anonymous 49 cannot be followed into 2026.
 - **Groups:** *short* if the member's own stated median year for AGI (or the term they use for it) is 2030 or earlier, *long* if later, *unknown* without a public statement dated on or before 25 Jan 2026. Each labelled row cites its source.
 - **Blinding:** labels are made and locked (`python scripts/cohort.py --lock`) before any 2026 score exists. Members are matched to 2026 names by name or recorded aliases.
-- **Comparison:** median 2026 score per answered question, short minus long, with each group's median and mean, the whole cohort's and all named 2026 forecasters' for context.
+- **Comparison:** short minus long (see [Scoring](#scoring)), shown with each group's median and mean, and those of the whole cohort and all named 2026 forecasters.
 
 ## Published forecasts
 
@@ -44,10 +44,6 @@ Individual survey answers are private. AI Digest publishes only the crowd median
 
 **Archives:** 7 of the 9 share cards have no Wayback copy. They rely on the live post, with the image kept by the project (Deviations log, 28 Nov).
 
-**Context only, never scored:** LEAP panel medians and company revenue targets.
-
-**Leaderboard and official resolutions:** not published yet.
-
 **Manifold mirror markets compared with the crowd median.** These were seen before registration; the snapshot is from 27 Nov 2026, in `data/manifold_snapshot.csv`.
 
 | Question | Crowd median | Manifold |
@@ -63,7 +59,7 @@ Individual survey answers are private. AI Digest publishes only the crowd median
 | METR developer uplift (x) | 1.4 | 3.0 |
 | YouGov net sentiment (pp) | −15 | −6.7 |
 
-The plan tags six questions [partly known]: revenue, FrontierMath Tier 4, Remote Labor Index, GSOBench, METR uplift and ECI. OpenAI-Proof Q&A (with Manifold well below the crowd), YouGov net sentiment and METR doubling time also differ from the crowd on Manifold but were not tagged. The tag set was the analyst's choice at registration. Sensitivity analysis S5 is meant to drop only the six tagged questions; for H5 this needs per-question rescoring of the leaderboard, which `score.py` cannot do yet.
+The plan tags six questions [partly known]: revenue, FrontierMath Tier 4, Remote Labor Index, GSOBench, METR uplift and ECI. OpenAI-Proof Q&A (with Manifold well below the crowd), YouGov net sentiment and METR doubling time also differ from the crowd on Manifold but were not tagged. The tag set was the analyst's choice at registration. Sensitivity analysis S5 drops only the six tagged questions.
 
 ## Repository layout
 
@@ -93,8 +89,6 @@ Requires Python 3.10+ and the standard library only.
 python scripts/score.py --sensitivity   # reproduces reports/report.md and reports/sensitivity_*.md from the committed data
 python scripts/fetch.py                 # fetches new data; see below for what it overwrites
 ```
-
-To reproduce the current report, run only `score.py`.
 
 `fetch.py` writes crowd medians to a new dated file, `data/raw/crowd_medians_<date>.json`. It overwrites:
 - `data/manifold_snapshot.csv`, the 27 Nov snapshot quoted above;
