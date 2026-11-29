@@ -183,7 +183,7 @@ Waiting for resolutions (`data/resolutions.csv`).
 
 ## 4. H5: the 2025 top 100, short vs long AGI timelines, on 2026 scores
 
-Timeline labels are not locked yet (`python scripts/cohort.py --lock`).
+2026 leaderboard not published yet (`python scripts/fetch.py`).
 
 ## 5. Exploratory: the same groups on their 2025 scores
 

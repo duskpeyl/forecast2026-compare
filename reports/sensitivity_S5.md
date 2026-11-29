@@ -82,7 +82,7 @@ Waiting for resolutions (`data/resolutions.csv`).
 
 ## 4. H5: the 2025 top 100, short vs long AGI timelines, on 2026 scores
 
-Timeline labels are not locked yet (`python scripts/cohort.py --lock`).
+2026 leaderboard not published yet (`python scripts/fetch.py`).
 
 ## 5. Exploratory: the same groups on their 2025 scores
 
@@ -90,4 +90,6 @@ The cohort was chosen on these scores, so this is descriptive only.
 
 | Group | n | Median score per Q | Mean score per Q |
 |---|---|---|---|
-| unknown | 51 | 0.13 | 0.14 |
+| long | 9 | 0.14 | 0.15 |
+| short | 6 | 0.17 | 0.16 |
+| unknown | 36 | 0.13 | 0.13 |

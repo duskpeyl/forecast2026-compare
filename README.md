@@ -2,7 +2,7 @@
 
 Among the best forecasters of the 2025 AI Forecasting Survey, do those who expected AGI by 2030 forecast 2026 better or worse than those who expected it later? This project follows the 2025 top 100 into the [2026 AI Forecasting Survey](https://forecast2026.ai) (AI Digest and AI Futures Project; [642 people took part](https://x.com/aidigest_/status/2019109214325715416); closed at the end of 25 Jan 2026 Anywhere on Earth, i.e. 26 Jan 12:00 UTC). It also scores the survey's crowd median against simple baselines, and the few forecasts published before the close.
 
-**Status: no scores yet.** The questions resolve on 31 Dec 2026, and AI Digest publishes the official results and leaderboard after that. Timeline labels so far: 6 short, 9 long, 36 unknown, not locked yet.
+**Status: no scores yet.** The questions resolve on 31 Dec 2026, and AI Digest publishes the official results and leaderboard after that. Timeline labels, locked on 30 Nov 2026: 6 short, 9 long, 36 unknown.
 
 **How it guards against hindsight.** The analysis plan, **[PREREGISTRATION.md](PREREGISTRATION.md)**, was registered on 27 Nov 2026, ten months after the survey closed. Some outcomes were already partly visible then; they are listed in the plan's section 0.
 - All commit times are self-reported. The outside evidence is a [GitHub gist](https://gist.github.com/duskpeyl/364e65d9ab8768f1be61c5803df1714b) created 27 Nov 2026 20:19 UTC, its later revisions, and this repository's publication on 28 Nov 2026.
@@ -68,7 +68,7 @@ The plan tags six questions [partly known]: revenue, FrontierMath Tier 4, Remote
 | `PREREGISTRATION.md` | Hypotheses, inclusion rules, statistics, sensitivity analyses, Deviations log |
 | `data/questions.json` | The 10 questions: baselines, crowd medians and per-question n, scales, `norm_width`, trend baselines |
 | `data/forecasters.csv` | People and aggregates with kind, evidence and to-dos |
-| `data/top100_2025.csv` | The 2025 top 100 with timeline labels and sources; `top100_2025.lock.json` once locked |
+| `data/top100_2025.csv` | The 2025 top 100 with timeline labels and sources; `top100_2025.lock.json` holds its lock hash |
 | `data/forecasts.csv` | Published forecasts with sources |
 | `data/resolutions.csv` | Official values (empty until results) |
 | `data/manifold_snapshot.csv`, `data/raw/` | Crowd medians, Manifold markets and the 2025 leaderboard as fetched |
@@ -98,7 +98,7 @@ python scripts/fetch.py                 # fetches new data; see below for what i
 The committed snapshot stays in git history.
 
 **When results are out:**
-1. The timeline labels must already be locked (`python scripts/cohort.py --lock`). Commit any local changes, then run `python scripts/fetch.py`. It saves the 2026 leaderboard once AI Digest publishes it at `forecast2026.ai/api/leaderboard` (it returns 404 until then). If the leaderboard lives elsewhere, save it as `data/raw/ai2026_leaderboard.json` in the 2025 format: a JSON array of objects with `name`, `overallScore`, `questionsAnswered` and one key per question.
+1. Commit any local changes, then run `python scripts/fetch.py`. It saves the 2026 leaderboard once AI Digest publishes it at `forecast2026.ai/api/leaderboard` (it returns 404 until then). If the leaderboard lives elsewhere, save it as `data/raw/ai2026_leaderboard.json` in the 2025 format: a JSON array of objects with `name`, `overallScore`, `questionsAnswered` and one key per question.
 2. Enter AI Digest's official values in `data/resolutions.csv` (`question_id,value,resolved_on,source_url,notes`), in the units of `data/questions.json`, e.g. $B and percent from 0 to 100.
 3. If AI Digest publishes median confidence-interval widths, they become the primary `norm_width` (pre-specified in plan section 7, S2). Copy each current value to a new `norm_width_placeholder` field in `data/questions.json`, then overwrite `norm_width`. The placeholder run becomes a sensitivity analysis; `score.py` has no flag for it yet.
 4. Run `python scripts/score.py --sensitivity`.
