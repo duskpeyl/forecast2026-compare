@@ -191,6 +191,6 @@ The cohort was chosen on these scores, so this is descriptive only.
 
 | Group | n | Median score per Q | Mean score per Q |
 |---|---|---|---|
-| long | 6 | 0.17 | 0.16 |
-| short | 2 | 0.16 | 0.16 |
-| unknown | 43 | 0.13 | 0.13 |
+| long | 8 | 0.16 | 0.15 |
+| short | 3 | 0.18 | 0.16 |
+| unknown | 40 | 0.13 | 0.13 |
