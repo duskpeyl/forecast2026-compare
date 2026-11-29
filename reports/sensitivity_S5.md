@@ -1,4 +1,4 @@
-# 2026 AI forecasts by group
+# 2026 AI forecasts: results
 
 Run: **[partly known] questions dropped**. Pre-registered plan: `PREREGISTRATION.md`. Inclusion cutoff: 2026-01-25.
 
@@ -9,68 +9,68 @@ All recorded forecasts. **Used** = meets the inclusion rules for this run (prere
 ### METR time-horizon doubling time (months)
 Start of 2026: 4.7 | Trend baseline: 4.7 | Manifold now: 3.72 | Resolution: pending
 
-| Group | Forecaster | Median | Interval | Made | Comparability | Used |
+| Kind | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 4.55 |  | 2026-01-25 | exact | yes |
-| none | @WesternMishima | 3 |  | 2026-01-17 | exact | yes |
-| none | @airshaped | 2.5 |  | 2026-01-20 | exact | yes |
-| none | @rohanpaul_ai | 4 |  | 2026-01-20 | exact | yes |
-| none | @tenobrus | 4 |  | 2026-01-20 | exact | yes |
-| none | Bayesian (Manifold) | 4.6 |  | 2026-01-25 | exact | yes |
-| none | Nathan Labenz | 4.2 |  | 2026-01-24 | exact | yes |
-| none | jim (Manifold) | 2.5 |  | 2026-01-25 | exact | yes |
-| researcher | Adam Binksmith | 3.9 |  | 2026-01-25 | exact | yes |
-| superforecaster | Peter Wildeford | 4.98 |  | 2026-01-25 | exact | yes |
+| person | @WesternMishima | 3 |  | 2026-01-17 | exact | yes |
+| person | @airshaped | 2.5 |  | 2026-01-20 | exact | yes |
+| person | @rohanpaul_ai | 4 |  | 2026-01-20 | exact | yes |
+| person | @tenobrus | 4 |  | 2026-01-20 | exact | yes |
+| person | Adam Binksmith | 3.9 |  | 2026-01-25 | exact | yes |
+| person | Bayesian (Manifold) | 4.6 |  | 2026-01-25 | exact | yes |
+| person | Nathan Labenz | 4.2 |  | 2026-01-24 | exact | yes |
+| person | Peter Wildeford | 4.98 |  | 2026-01-25 | exact | yes |
+| person | jim (Manifold) | 2.5 |  | 2026-01-25 | exact | yes |
 
 ### OpenAI-Proof Q&A best score (%)
 Start of 2026: 8 | Trend baseline: none | Manifold now: 5.96 | Resolution: pending
 
-| Group | Forecaster | Median | Interval | Made | Comparability | Used |
+| Kind | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 30 |  | 2026-01-25 | exact | yes |
-| none | @WesternMishima | 45 |  | 2026-01-17 | exact | yes |
-| none | @airshaped | 20 |  | 2026-01-20 | exact | yes |
-| none | @rohanpaul_ai | 50 |  | 2026-01-20 | exact | yes |
-| none | @tenobrus | 60 |  | 2026-01-20 | exact | yes |
-| none | Bayesian (Manifold) | 33 |  | 2026-01-25 | exact | yes |
-| none | Nathan Labenz | 38 |  | 2026-01-24 | exact | yes |
-| none | jim (Manifold) | 92 |  | 2026-01-25 | exact | yes |
-| researcher | Adam Binksmith | 22 |  | 2026-01-25 | exact | yes |
-| superforecaster | Peter Wildeford | 29 |  | 2026-01-25 | exact | yes |
+| person | @WesternMishima | 45 |  | 2026-01-17 | exact | yes |
+| person | @airshaped | 20 |  | 2026-01-20 | exact | yes |
+| person | @rohanpaul_ai | 50 |  | 2026-01-20 | exact | yes |
+| person | @tenobrus | 60 |  | 2026-01-20 | exact | yes |
+| person | Adam Binksmith | 22 |  | 2026-01-25 | exact | yes |
+| person | Bayesian (Manifold) | 33 |  | 2026-01-25 | exact | yes |
+| person | Nathan Labenz | 38 |  | 2026-01-24 | exact | yes |
+| person | Peter Wildeford | 29 |  | 2026-01-25 | exact | yes |
+| person | jim (Manifold) | 92 |  | 2026-01-25 | exact | yes |
 
 ### Americans naming AI/technology the most important problem (Gallup) (%)
 Start of 2026: 0.44 | Trend baseline: 0.72 | Manifold now: 1.32 | Resolution: pending
 
-| Group | Forecaster | Median | Interval | Made | Comparability | Used |
+| Kind | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | 1.5 |  | 2026-01-25 | exact | yes |
-| none | @WesternMishima | 1.5 |  | 2026-01-17 | exact | yes |
-| none | @airshaped | 35 |  | 2026-01-20 | exact | yes |
-| none | @rohanpaul_ai | 4 |  | 2026-01-20 | exact | yes |
-| none | @tenobrus | 2 |  | 2026-01-20 | exact | yes |
-| none | Bayesian (Manifold) | 1.35 |  | 2026-01-25 | exact | yes |
-| none | Nathan Labenz | 1.25 |  | 2026-01-24 | exact | yes |
-| none | jim (Manifold) | 3 |  | 2026-01-25 | exact | yes |
-| researcher | Adam Binksmith | 0.75 |  | 2026-01-25 | exact | yes |
-| researcher | Ajeya Cotra | 2 | 1 to 7 (p20-p80) | 2026-01-14 | approximate | no |
-| superforecaster | Peter Wildeford | 1.5 |  | 2026-01-25 | exact | yes |
+| person | @WesternMishima | 1.5 |  | 2026-01-17 | exact | yes |
+| person | @airshaped | 35 |  | 2026-01-20 | exact | yes |
+| person | @rohanpaul_ai | 4 |  | 2026-01-20 | exact | yes |
+| person | @tenobrus | 2 |  | 2026-01-20 | exact | yes |
+| person | Adam Binksmith | 0.75 |  | 2026-01-25 | exact | yes |
+| person | Ajeya Cotra | 2 | 1 to 7 (p20-p80) | 2026-01-14 | approximate | no |
+| person | Bayesian (Manifold) | 1.35 |  | 2026-01-25 | exact | yes |
+| person | Nathan Labenz | 1.25 |  | 2026-01-24 | exact | yes |
+| person | Peter Wildeford | 1.5 |  | 2026-01-25 | exact | yes |
+| person | jim (Manifold) | 3 |  | 2026-01-25 | exact | yes |
 
 ### YouGov net sentiment: AI benefits minus drawbacks (pp)
 Start of 2026: -11 | Trend baseline: none | Manifold now: -6.70 | Resolution: pending
 
-| Group | Forecaster | Median | Interval | Made | Comparability | Used |
+| Kind | Forecaster | Median | Interval | Made | Comparability | Used |
 |---|---|---|---|---|---|---|
 | aggregate | Survey crowd median | -15 |  | 2026-01-25 | exact | yes |
-| none | @WesternMishima | -5 |  | 2026-01-17 | exact | yes |
-| none | @airshaped | -35 |  | 2026-01-20 | exact | yes |
-| none | @rohanpaul_ai | 13 |  | 2026-01-20 | exact | yes |
-| none | @tenobrus | -12 |  | 2026-01-20 | exact | yes |
-| none | Bayesian (Manifold) | -17 |  | 2026-01-25 | exact | yes |
-| none | Nathan Labenz | -14 |  | 2026-01-24 | exact | yes |
-| none | jim (Manifold) | -5 |  | 2026-01-25 | exact | yes |
-| researcher | Adam Binksmith | -20 |  | 2026-01-25 | exact | yes |
-| researcher | Ajeya Cotra | 4 | -10 to 8 (p20-p80) | 2026-01-14 | related | no |
-| superforecaster | Peter Wildeford | -15 |  | 2026-01-25 | exact | yes |
+| person | @WesternMishima | -5 |  | 2026-01-17 | exact | yes |
+| person | @airshaped | -35 |  | 2026-01-20 | exact | yes |
+| person | @rohanpaul_ai | 13 |  | 2026-01-20 | exact | yes |
+| person | @tenobrus | -12 |  | 2026-01-20 | exact | yes |
+| person | Adam Binksmith | -20 |  | 2026-01-25 | exact | yes |
+| person | Ajeya Cotra | 4 | -10 to 8 (p20-p80) | 2026-01-14 | related | no |
+| person | Bayesian (Manifold) | -17 |  | 2026-01-25 | exact | yes |
+| person | Nathan Labenz | -14 |  | 2026-01-24 | exact | yes |
+| person | Peter Wildeford | -15 |  | 2026-01-25 | exact | yes |
+| person | jim (Manifold) | -5 |  | 2026-01-25 | exact | yes |
 
 ## 2. H4: crowd median vs simple baselines
 
@@ -80,39 +80,14 @@ Waiting for resolutions (`data/resolutions.csv`).
 
 40 eligible forecasts recorded; waiting for resolutions.
 
-## 4. H3: official 2026 leaderboard by group
+## 4. H5: the 2025 top 100, short vs long AGI timelines, on 2026 scores
 
-Leaderboard not published yet (`python scripts/fetch.py`).
+Timeline labels are not locked yet (`python scripts/cohort.py --lock`).
 
-## 5. Exploratory: 2025 backtest (not blind)
+## 5. Exploratory: the same groups on their 2025 scores
 
-Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descriptive only.
+The cohort was chosen on these scores, so this is descriptive only.
 
-413 forecasters, 132 named, 18 categorized.
-
-| Group | Forecaster | Rank | Score per Q | Qs |
-|---|---|---|---|---|
-| researcher | Ryan Greenblatt | 2 | 0.20 | 10 |
-| researcher | Ajeya Cotra | 3 | 0.19 | 10 |
-| researcher | Jonas Vollmer | 10 | 0.18 | 10 |
-| researcher | Josh You | 13 | 0.18 | 10 |
-| superforecaster | Peter Wildeford | 14 | 0.17 | 10 |
-| researcher | Thomas Larsen | 16 | 0.17 | 10 |
-| none | Nathan Labenz | 23 | 0.15 | 10 |
-| researcher | Buck Shlegeris | 35 | 0.14 | 10 |
-| researcher | Daniel Kokotajlo | 41 | 0.13 | 10 |
-| none | jim (Manifold) | 76 | 0.10 | 10 |
-| none | Anton Troynikov | 82 | 0.11 | 8 |
-| researcher | Alex Mallen | 87 | 0.09 | 10 |
-| none | Tamay Besiroglu | 94 | 0.14 | 6 |
-| researcher | Nikola Jurkovic | 128 | 0.06 | 10 |
-| researcher | Jaime Sevilla | 129 | 0.06 | 10 |
-| none | Eugene Cheah | 247 | -0.00 | 7 |
-| none | Steve Newman | 264 | -0.13 | 1 |
-| none | Nathan Young | 293 | -0.03 | 10 |
-
-| Group | n | Mean score per Q |
-|---|---|---|
-| none | 7 | 0.05 |
-| researcher | 10 | 0.14 |
-| superforecaster | 1 | 0.17 |
+| Group | n | Median score per Q | Mean score per Q |
+|---|---|---|---|
+| unknown | 51 | 0.13 | 0.14 |

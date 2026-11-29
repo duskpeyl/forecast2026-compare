@@ -1,63 +1,44 @@
 # 2026 AI forecasts: who called it?
 
-Do frontier-lab staff, superforecasters, researchers and self-described AI skeptics differ in what they forecast about AI progress in 2026, and in how accurately? This project compares forecasts for the [2026 AI Forecasting Survey](https://forecast2026.ai) (AI Digest and AI Futures Project; [642 people took part](https://x.com/aidigest_/status/2019109214325715416); closed at the end of 25 Jan 2026 Anywhere on Earth, i.e. 26 Jan 12:00 UTC).
+Among the best forecasters of the 2025 AI Forecasting Survey, do those who expected AGI by 2030 forecast 2026 better or worse than those who expected it later? This project follows the 2025 top 100 into the [2026 AI Forecasting Survey](https://forecast2026.ai) (AI Digest and AI Futures Project; [642 people took part](https://x.com/aidigest_/status/2019109214325715416); closed at the end of 25 Jan 2026 Anywhere on Earth, i.e. 26 Jan 12:00 UTC). It also scores the survey's crowd median against simple baselines, and the few forecasts published before the close.
 
-**Status: no scores yet.** The questions resolve on 31 Dec 2026, and AI Digest publishes the official results and leaderboard after that. So far, published pre-close forecasts exist from 10 people, none of them lab staff or self-described skeptics. The group comparison therefore depends mainly on the 2026 leaderboard, which shows accuracy but not direction. Unless AI Digest also publishes named people's predictions, the bullish/bearish hypotheses (H1, H2) cannot be tested for lab staff or skeptics.
+**Status: no scores yet.** The questions resolve on 31 Dec 2026, and AI Digest publishes the official results and leaderboard after that. The timeline labels for the cohort are still to be researched, then locked before the 2026 leaderboard appears.
 
 **How it guards against hindsight.** The analysis plan, **[PREREGISTRATION.md](PREREGISTRATION.md)**, was registered on 27 Nov 2026, ten months after the survey closed. Some outcomes were already partly visible then; they are listed in the plan's section 0.
 - All commit times are self-reported. The outside evidence is a [GitHub gist](https://gist.github.com/duskpeyl/364e65d9ab8768f1be61c5803df1714b) created 27 Nov 2026 20:19 UTC, its later revisions, and this repository's publication on 28 Nov 2026.
-- Five changes are listed in the plan's Deviations log: four before the gist and one after it (see [Verifying the timestamp](#verifying-the-timestamp)).
+- Six changes are listed in the plan's Deviations log: four before the gist and two after it (see [Verifying the timestamp](#verifying-the-timestamp)).
 
 ## Hypotheses
 
-- **H1:** lab staff are more bullish on benchmark questions than superforecasters.
-- **H2:** self-described skeptics are bearish on benchmark questions, and more bearish than the survey's crowd median.
-- **H3:** no group (lab, superforecaster, skeptic, researcher) scores better than the other named forecasters on AI Digest's official scores.
 - **H4:** the crowd median beats two simple baselines: "no change", and a trend line fixed at registration (4 of the 10 questions have one).
+- **H5:** within the 2025 top 100, members with short and long AGI timelines do not differ in median 2026 score.
 
-## Two comparisons
+H1-H3 compared lab staff, superforecasters, researchers and self-described skeptics; they were dropped on 30 Nov 2026, before any 2026 data (Deviations log).
 
-Individual survey answers are private. AI Digest publishes only the crowd median per question and, after resolution, a leaderboard of per-question scores for people who chose to show their name (in 2025, 132 of 413). So the project has two parts:
+## The cohort and its groups
 
-- **A. Published forecasts** (`data/forecasts.csv`): forecasts made before the close and posted publicly, each with a source URL.
-  - Survey "share cards" ("My 2026 AI Forecast" images) show answers submitted to the survey, so they count as made before the close even when posted after it: Wildeford's on 26 Jan, jim's and Bayesian's on 28 Jan.
-  - Each row has a `comparability` tag:
-    - `exact`: same question. Used in the primary analysis.
-    - `approximate`: same quantity, slightly different definition or date. Used only in sensitivity analysis S1.
-    - `related`, `component`: different scope, for example one company's revenue, or the two-company revenue question asked by the Forecasting Research Institute's LEAP expert panel. Shown for context, never scored.
-- **B. Official leaderboard:** AI Digest's scores, grouped by category.
-  - Two coders, independent of the analyst, label the names from a names-only export. Each fills in their own column without seeing the other's. The labels are then locked, and only then does the report show group results.
-  - The leaderboard itself will be public, so the blinding relies on the coders not looking at it. The lock proves only that labels were not changed afterwards. The coders have not been recruited yet.
+Individual survey answers are private. AI Digest publishes only the crowd median per question and, after resolution, a leaderboard of scores for people who chose to show their name (in 2025, 132 of 413).
 
-**What each part can test.** The leaderboard shows accuracy, not direction. Unless AI Digest also publishes named people's predictions, lab staff and skeptics found on the leaderboard can be tested for accuracy (H3) but not for being bullish or bearish (H1, H2). H1 and H2 then rest on published forecasts, which so far include no lab staff or skeptics.
+- **Cohort** (`data/top100_2025.csv`): ranks 1-100 on the 2025 leaderboard. 51 are named; the anonymous 49 cannot be followed into 2026.
+- **Groups:** *short* if the member's own stated median year for AGI (or the term they use for it) is 2030 or earlier, *long* if later, *unknown* without a public statement dated on or before 25 Jan 2026. Each labelled row cites its source.
+- **Blinding:** labels are made and locked (`python scripts/cohort.py --lock`) before any 2026 score exists. Members are matched to 2026 names by name or recorded aliases.
+- **Comparison:** median 2026 score per answered question, short minus long, with each group's median and mean, the whole cohort's and all named 2026 forecasters' for context.
 
-## Categories
+## Published forecasts
 
-From the pre-registration (section 3). Where several apply, the first matching rule wins. Status is judged as of 25 Jan 2026.
+`data/forecasts.csv` holds forecasts made before the close and posted publicly, each with a source URL. They are scored per person (accuracy, skill against the crowd, calibration) but not grouped.
+- Survey "share cards" ("My 2026 AI Forecast" images) show answers submitted to the survey, so they count as made before the close even when posted after it: Wildeford's on 26 Jan, jim's and Bayesian's on 28 Jan.
+- Each row has a `comparability` tag:
+  - `exact`: same question. Used in the primary analysis.
+  - `approximate`: same quantity, slightly different definition or date. Used only in sensitivity analysis S1.
+  - `related`, `component`: different scope, for example one company's revenue, or the two-company revenue question asked by the Forecasting Research Institute's LEAP expert panel. Shown for context, never scored.
+- `data/forecasters.csv` marks each row's `kind`: `person`, `aggregate` (the survey crowd median, scored as the benchmark for H4 and for skill against the crowd; LEAP panel medians) or `company_target` (Anthropic's revenue target).
 
-| Category | Rule |
-|---|---|
-| `lab_exec` | Founder, C-suite or VP at a frontier lab: OpenAI, Anthropic, Google DeepMind, xAI, Meta AI, Mistral, DeepSeek, or any company valued over $1B that builds its own models |
-| `lab_employee` | Other staff at those labs |
-| `skeptic` | Publicly called themselves an AI skeptic (about capabilities, progress, timelines or hype) before 25 Jan 2026, with a dated, archived statement. The plan says "before"; `label_names.py` also accepts 25 Jan itself |
-| `superforecaster` | Good Judgment superforecaster, Samotsvety member, or top 100 on Metaculus or GJ Open |
-| `researcher` | Works at an AI safety, evaluations, policy or forecasting organisation |
-| `none` | Fits no rule. Not a group, but counted in the comparison pool for H3 |
+## What is recorded so far (30 Nov 2026)
 
-`data/forecasters.csv` also holds group rows that are not part of any group test: the survey crowd median (`aggregate`; scored only as the benchmark for H4 and for skill against the crowd), the LEAP public panel (`aggregate`), the LEAP experts (`expert_panel`), the LEAP superforecasters' median (`superforecaster`), and Anthropic's company revenue target (`lab_exec`).
-
-Pseudonymous accounts are categorised only from what they say publicly about themselves, and the current files do not link accounts.
-
-## What is recorded so far (28 Nov 2026)
-
-**Published forecasts made before the close (part A):** 10 people, plus the survey crowd median for all 10 questions.
+**Published forecasts made before the close:** 10 people, plus the survey crowd median for all 10 questions.
 - Share cards from 9 people: Peter Wildeford, Nathan Labenz, Adam Binksmith, jim and Bayesian (Manifold), and @tenobrus, @rohanpaul_ai, @airshaped and @WesternMishima (X).
 - Ajeya Cotra's blog forecasts. Her pre-close $110B revenue forecast counts; her 18 Feb edit to $150B does not.
-- By category:
-  - 1 superforecaster: Wildeford, under rule 4 via his #3 place in Metaculus's medals ranking. The rule says only "top 100 on Metaculus", and this reading was recorded after the gist.
-  - 2 researchers: Cotra and Binksmith.
-  - 7 `none`.
-  - A category-blind sweep and a targeted search (`research/`) found no pre-close numeric forecasts of the survey questions from lab staff or skeptics, only single-company revenue targets (context only).
 
 **Survey insiders:** Adam Binksmith runs AI Digest, and forecast2026.ai credits Bayesian's Manifold account as a collaborator on the survey. Both are flagged in `forecasters.csv` and included in all analyses; no pre-registered rule excludes insiders.
 
@@ -82,23 +63,24 @@ Pseudonymous accounts are categorised only from what they say publicly about the
 | METR developer uplift (x) | 1.4 | 3.0 |
 | YouGov net sentiment (pp) | −15 | −6.7 |
 
-The plan tags six questions [partly known]: revenue, FrontierMath Tier 4, Remote Labor Index, GSOBench, METR uplift and ECI. OpenAI-Proof Q&A (with Manifold well below the crowd), YouGov net sentiment and METR doubling time also differ from the crowd on Manifold but were not tagged. The tag set was the analyst's choice at registration. Sensitivity analysis S5 is meant to drop only the six tagged questions; for H3 this needs per-question rescoring of the leaderboard, which `score.py` cannot do yet.
+The plan tags six questions [partly known]: revenue, FrontierMath Tier 4, Remote Labor Index, GSOBench, METR uplift and ECI. OpenAI-Proof Q&A (with Manifold well below the crowd), YouGov net sentiment and METR doubling time also differ from the crowd on Manifold but were not tagged. The tag set was the analyst's choice at registration. Sensitivity analysis S5 is meant to drop only the six tagged questions; for H5 this needs per-question rescoring of the leaderboard, which `score.py` cannot do yet.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `PREREGISTRATION.md` | Hypotheses, inclusion and category rules, statistics, sensitivity analyses, Deviations log |
+| `PREREGISTRATION.md` | Hypotheses, inclusion rules, statistics, sensitivity analyses, Deviations log |
 | `data/questions.json` | The 10 questions: baselines, crowd medians and per-question n, scales, `norm_width`, trend baselines |
-| `data/forecasters.csv` | People and groups with category, evidence and to-dos |
+| `data/forecasters.csv` | People and aggregates with kind, evidence and to-dos |
+| `data/top100_2025.csv` | The 2025 top 100 with timeline labels and sources; `top100_2025.lock.json` once locked |
 | `data/forecasts.csv` | Published forecasts with sources |
 | `data/resolutions.csv` | Official values (empty until results) |
 | `data/manifold_snapshot.csv`, `data/raw/` | Crowd medians, Manifold markets and the 2025 leaderboard as fetched |
 | `research/SEARCH_PROTOCOL.md` | Search rules, fixed before each search ran (the 28 Nov X follow-up was recorded afterwards) |
-| `research/sweep_*.csv` | Every candidate found, usable or not, with reasons for exclusion. In `sweep_targeted.csv`, `skeptic_candidate` means "searched as a possible skeptic", not that the person is one; see `skeptic_selfdesc.csv` for verdicts |
-| `research/skeptic_selfdesc.csv` | People checked for a dated self-description as an AI skeptic, with a verdict per row (qualifies, borderline or not included). A lookup aid for the labellers, not a list of skeptics |
+| `research/sweep_*.csv` | Every candidate found, usable or not, with reasons for exclusion |
+| `research/skeptic_selfdesc.csv`, `sweep_targeted.csv` | Searches for the dropped skeptic and lab groups (history; `skeptic_candidate` means "searched as a possible skeptic") |
 | `research/RELATED_LISTS.md` | Similar lists by others |
-| `scripts/` | `fetch.py` (data), `label_names.py` (blind labelling and lock), `score.py` (report), `stats.py` (tests) |
+| `scripts/` | `fetch.py` (data), `cohort.py` (freezes the 2025 top 100, locks its labels), `score.py` (report), `stats.py` (tests) |
 | `reports/` | `report.md` and sensitivity versions, generated by `score.py`. Score files appear only once resolutions exist |
 
 **Not published:** share-card images, and 70 rows of the skeptic search about Hacker News and Bluesky users who called themselves skeptics. Both are kept locally in `research/private/`, which is gitignored. Every card can be checked at its source URL. Public files still contain pseudonymous handles (Reddit, X, Bluesky, Manifold) where those accounts posted forecasts themselves.
@@ -122,18 +104,13 @@ To reproduce the current report, run only `score.py`.
 The committed snapshot stays in git history.
 
 **When results are out:**
-1. Commit any local changes, then run `python scripts/fetch.py`. It saves the 2026 leaderboard once AI Digest publishes it at `forecast2026.ai/api/leaderboard` (it returns 404 until then). If the leaderboard lives elsewhere, save it as `data/raw/ai2026_leaderboard.json` in the 2025 format: a JSON array of objects with `name`, `overallScore`, `questionsAnswered` and one key per question.
-2. Run `python scripts/label_names.py` to export the names only to `labels/labels_2026.csv`.
-   - Two coders fill in `coder_a` and `coder_b` independently, each without seeing the other's column or the leaderboard, using the pre-registration rules. Then they agree on `final_category`.
-   - Skeptic rows need an `evidence_url` and an `evidence_date` on or before 25 Jan 2026.
-   - Run `python scripts/label_names.py --lock`. This writes `labels/LOCKED_2026.json`.
-   - Editing the labels afterwards breaks the lock.
-3. Enter AI Digest's official values in `data/resolutions.csv` (`question_id,value,resolved_on,source_url,notes`), in the units of `data/questions.json`, e.g. $B and percent from 0 to 100.
-4. If AI Digest publishes median confidence-interval widths, they become the primary `norm_width` (pre-specified in plan section 7, S2). Copy each current value to a new `norm_width_placeholder` field in `data/questions.json`, then overwrite `norm_width`. The placeholder run becomes a sensitivity analysis; `score.py` has no flag for it yet.
-5. Run `python scripts/score.py --sensitivity`.
-6. S5 for H3 needs the leaderboard's per-question scores recomputed without the six [partly known] questions. `score.py` cannot do this yet (its S5 report says so). Add the code once the leaderboard format is known, and log it in the Deviations log.
+1. The timeline labels must already be locked (`python scripts/cohort.py --lock`). Commit any local changes, then run `python scripts/fetch.py`. It saves the 2026 leaderboard once AI Digest publishes it at `forecast2026.ai/api/leaderboard` (it returns 404 until then). If the leaderboard lives elsewhere, save it as `data/raw/ai2026_leaderboard.json` in the 2025 format: a JSON array of objects with `name`, `overallScore`, `questionsAnswered` and one key per question.
+2. Enter AI Digest's official values in `data/resolutions.csv` (`question_id,value,resolved_on,source_url,notes`), in the units of `data/questions.json`, e.g. $B and percent from 0 to 100.
+3. If AI Digest publishes median confidence-interval widths, they become the primary `norm_width` (pre-specified in plan section 7, S2). Copy each current value to a new `norm_width_placeholder` field in `data/questions.json`, then overwrite `norm_width`. The placeholder run becomes a sensitivity analysis; `score.py` has no flag for it yet.
+4. Run `python scripts/score.py --sensitivity`.
+5. S5 for H5 needs the leaderboard's per-question scores recomputed without the six [partly known] questions. `score.py` cannot do this yet (its S5 report says so). Add the code once the leaderboard format is known, and log it in the Deviations log.
 
-To add a published forecast, add a row to `data/forecasts.csv` with `made_on` (the date the forecast was made, in Anywhere-on-Earth time) and a source. Add the person to `data/forecasters.csv`, categorised by the pre-registration rules.
+To add a published forecast, add a row to `data/forecasts.csv` with `made_on` (the date the forecast was made, in Anywhere-on-Earth time) and a source. Add the person to `data/forecasters.csv` with kind `person`.
 
 ## Scoring
 
@@ -142,19 +119,18 @@ To add a published forecast, add a row to `data/forecasts.csv` with `made_on` (t
   - `norm_width` is a per-question scale set by this project as a placeholder, so errors are comparable across questions. Sensitivity analysis S2 checks it at ×0.5 and ×2.
 - **Skill against the crowd** = the crowd median's absolute error minus the forecaster's absolute error.
 - **Baselines:** no change since the start of 2026 (all questions). A trend line set at registration from pre-2026 data (`trend_baseline` in `data/questions.json`) exists for 4 questions: METR doubling time, ECI, revenue and Gallup.
-- **Group tests:** bootstrap 95% confidence intervals, permutation p-values and Holm correction (`scripts/stats.py`, seed 20261127). Groups with fewer than 3 people are described, not tested.
-- **Part B** uses AI Digest's own scores (mean per answered question).
+- **H5:** AI Digest's own scores (overall score per answered question). Difference in medians with a bootstrap 95% confidence interval and a two-sided permutation p-value (`scripts/stats.py`, seed 20261127). Groups with fewer than 3 people are described, not tested.
 
 ## Caveats
 
 - **Correlated questions:** the 10 questions largely track one thing, the pace of AI in 2026, so the results are one year's evidence.
-- **Self-selection:** leaderboard names cover only people who chose to show them, and part A covers only people who chose to post their forecasts. Results describe those people, not their professions.
+- **Self-selection:** leaderboard names cover only people who chose to show them, and published forecasts cover only people who chose to post them. Timeline labels exist only for members who stated a median in public. Results describe those people.
 - **Edited answers:** share cards posted before the close may differ from the final answers, because people could edit until the close.
 - **Bucketed markets:** Manifold medians come from multiple-choice markets with answer ranges; open-ended ranges are given one typical bucket width.
 
 ## Verifying the timestamp
 
-- The gist's first version (27 Nov 20:19 UTC) holds the plan with the first four changes in its Deviations log. The fifth, an archive-rule clarification, is in a later revision (28 Nov 08:37 UTC).
+- The gist's first version (27 Nov 20:19 UTC) holds the plan with the first four changes in its Deviations log. The fifth, an archive-rule clarification, is in a later revision (28 Nov 08:37 UTC). The sixth (30 Nov) is not in the gist yet.
 - Dates in the Deviations log and in commits are UTC+11, so the log's "28 Nov" close-time entry was made on 27 Nov at 20:16 UTC, before the gist.
 
 The gist's first version names commit `08d63eb`. Before publication, the history was rewritten to drop the share-card images and private rows, and that commit is now `29b6b48`, with identical file hashes. To check, compare the output of `git show 29b6b48:PREREGISTRATION.md | sha256sum` with `HASHES.txt` in the gist's first revision. On any platform (PowerShell's `>` would re-encode the file), use:

@@ -1,32 +1,32 @@
-name,category,affiliation,leaderboard_names,basis,confidence,todo
+name,kind,affiliation,leaderboard_names,basis,confidence,todo
 Survey crowd median,aggregate,forecast2026.ai (median of each forecaster's median),,forecast2026.ai /api/median-max,high,
-LEAP superforecasters (median),superforecaster,Forecasting Research Institute LEAP panel (n=52),,LEAP Wave 11 report,high,
-LEAP experts (median),expert_panel,Forecasting Research Institute LEAP panel (n=191),,LEAP Wave 11 report,high,
+LEAP superforecasters (median),aggregate,Forecasting Research Institute LEAP panel (n=52),,LEAP Wave 11 report,high,
+LEAP experts (median),aggregate,Forecasting Research Institute LEAP panel (n=191),,LEAP Wave 11 report,high,
 LEAP public (median),aggregate,Forecasting Research Institute LEAP panel (n=625),,LEAP Wave 11 report,high,
-Anthropic (company target),lab_exec,Anthropic leadership / company plan,,reported company target,medium,Verify the Reuters source text; component of the revenue sum only
-Dan Schwarz,researcher,"FutureSearch CEO, ex-Metaculus",Dan Schwarz,"Rule 5: FutureSearch (AI forecasting company) CEO; no rule-4 credential found 28 Nov 2026 (ex-Metaculus CTO is staff, not a ranking)",medium,No public 2026 numbers found
-Peter Wildeford,superforecaster,IAPS; top-ranked forecaster,Peter Wildeford,"Rule 4: #3 most medaled forecaster on Metaculus (rank 3 of 17,645), his Substack 10 Sep 2025 https://peterwildeford.substack.com/p/3-top-forecaster-nothing-ever-happens",high,Rule 4 met via Metaculus medals ranking (not the points leaderboard)
-Eli Lifland,superforecaster,AI Futures Project; Samotsvety,,anonymous on leaderboard by pre-commitment,high,Not scoreable from the leaderboard
-Ajeya Cotra,researcher,Planned Obsolescence author (ex-Open Philanthropy),Ajeya;Ajeya Cotra,AI predictions for 2026 post,medium,Check employer on 25 Jan 2026
-Daniel Kokotajlo,researcher,AI Futures Project; ex-OpenAI,Daniel Kokotajlo,public bio,high,Rule 5 (AI Futures Project)
-Jonas Vollmer,researcher,AI Futures Project,Jonas Vollmer,AI Futures blog,high,
-Thomas Larsen,researcher,AI Futures Project,Thomas Larsen,AI Futures blog,high,
-Ryan Greenblatt,researcher,Redwood Research,Ryan Greenblatt,public bio,medium,
-Buck Shlegeris,researcher,Redwood Research,Buck Shlegeris,public bio,medium,
-Alex Mallen,researcher,Redwood Research,Alex Mallen,public bio,low,verify
-Nikola Jurkovic,researcher,METR,Nikola Jurkovic,public bio,low,verify
-Josh You,researcher,Epoch AI,Josh You,public bio,medium,
-Jaime Sevilla,researcher,Epoch AI,Jaime Sevilla,public bio,high,
-Tamay Besiroglu,none,Mechanize co-founder (ex-Epoch AI),Tamay Besiroglu,public bio,medium,Mechanize is not a frontier model lab under rule 1; verify
-Nathan Labenz,none,Cognitive Revolution podcast,Nathan Labenz,public bio,medium,Podcast host; not a rule-5 org
-Steve Newman,none,Writer (Second Thoughts); Writely/Google Docs co-founder,Steve Newman,public bio,medium,Writer; rule 5 only if employed by a research org
-Nathan Young,none,Forecaster,Nathan Young,public bio,low,No verified superforecaster credential (rule 4); verify
-Eugene Cheah,none,Featherless AI CEO,Eugene Cheah (@picocreator),public bio,low,Featherless AI below rule-1 threshold; verify
-Anton Troynikov,none,Chroma co-founder,Anton Troynikov,public bio,low,Chroma does not build frontier models
-jim (Manifold),none,Manifold user,jim,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
-Bayesian (Manifold),none,Manifold user (X @Bayesian0_0); created the survey's Manifold mirror markets and says he wrote the survey's question details,Bayesian,survey share card (posted by jim),low,"Insider: says he wrote the survey's question details (X @Bayesian0_0, 21 Jan 2026); employer unknown, so none under the rules"
-Adam Binksmith,researcher,AI Digest / Sage (runs the survey),Adam Binksmith,survey share card,medium,"Insider: runs AI Digest, the survey organiser"
-@tenobrus,none,X account,tenobrus,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
-@rohanpaul_ai,none,X account (AI newsletter writer),Rohan Paul,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
-@airshaped,none,X account,airshaped,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
-@WesternMishima,none,X account,WesternMishima,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
+Anthropic (company target),company_target,Anthropic leadership / company plan,,reported company target,medium,Verify the Reuters source text; component of the revenue sum only
+Dan Schwarz,person,"FutureSearch CEO, ex-Metaculus",Dan Schwarz,"Rule 5: FutureSearch (AI forecasting company) CEO; no rule-4 credential found 28 Nov 2026 (ex-Metaculus CTO is staff, not a ranking)",medium,No public 2026 numbers found
+Peter Wildeford,person,IAPS; top-ranked forecaster,Peter Wildeford,"Rule 4: #3 most medaled forecaster on Metaculus (rank 3 of 17,645), his Substack 10 Sep 2025 https://peterwildeford.substack.com/p/3-top-forecaster-nothing-ever-happens",high,Rule 4 met via Metaculus medals ranking (not the points leaderboard)
+Eli Lifland,person,AI Futures Project; Samotsvety,,anonymous on leaderboard by pre-commitment,high,Not scoreable from the leaderboard
+Ajeya Cotra,person,Planned Obsolescence author (ex-Open Philanthropy),Ajeya;Ajeya Cotra,AI predictions for 2026 post,medium,Check employer on 25 Jan 2026
+Daniel Kokotajlo,person,AI Futures Project; ex-OpenAI,Daniel Kokotajlo,public bio,high,Rule 5 (AI Futures Project)
+Jonas Vollmer,person,AI Futures Project,Jonas Vollmer,AI Futures blog,high,
+Thomas Larsen,person,AI Futures Project,Thomas Larsen,AI Futures blog,high,
+Ryan Greenblatt,person,Redwood Research,Ryan Greenblatt,public bio,medium,
+Buck Shlegeris,person,Redwood Research,Buck Shlegeris,public bio,medium,
+Alex Mallen,person,Redwood Research,Alex Mallen,public bio,low,verify
+Nikola Jurkovic,person,METR,Nikola Jurkovic,public bio,low,verify
+Josh You,person,Epoch AI,Josh You,public bio,medium,
+Jaime Sevilla,person,Epoch AI,Jaime Sevilla,public bio,high,
+Tamay Besiroglu,person,Mechanize co-founder (ex-Epoch AI),Tamay Besiroglu,public bio,medium,Mechanize is not a frontier model lab under rule 1; verify
+Nathan Labenz,person,Cognitive Revolution podcast,Nathan Labenz,public bio,medium,Podcast host; not a rule-5 org
+Steve Newman,person,Writer (Second Thoughts); Writely/Google Docs co-founder,Steve Newman,public bio,medium,Writer; rule 5 only if employed by a research org
+Nathan Young,person,Forecaster,Nathan Young,public bio,low,No verified superforecaster credential (rule 4); verify
+Eugene Cheah,person,Featherless AI CEO,Eugene Cheah (@picocreator),public bio,low,Featherless AI below rule-1 threshold; verify
+Anton Troynikov,person,Chroma co-founder,Anton Troynikov,public bio,low,Chroma does not build frontier models
+jim (Manifold),person,Manifold user,jim,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
+Bayesian (Manifold),person,Manifold user (X @Bayesian0_0); created the survey's Manifold mirror markets and says he wrote the survey's question details,Bayesian,survey share card (posted by jim),low,"Insider: says he wrote the survey's question details (X @Bayesian0_0, 21 Jan 2026); employer unknown, so none under the rules"
+Adam Binksmith,person,AI Digest / Sage (runs the survey),Adam Binksmith,survey share card,medium,"Insider: runs AI Digest, the survey organiser"
+@tenobrus,person,X account,tenobrus,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
+@rohanpaul_ai,person,X account (AI newsletter writer),Rohan Paul,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
+@airshaped,person,X account,airshaped,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person
+@WesternMishima,person,X account,WesternMishima,survey share card,low,Categorise only from the account's own public self-description; no attempt to identify the person

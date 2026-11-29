@@ -14,14 +14,12 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import stats  # noqa: E402
-from label_names import locked_labels  # noqa: E402
+import cohort  # noqa: E402
+from cohort import CLOSE, norm_name  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA, REPORTS = ROOT / "data", ROOT / "reports"
-CLOSE = "2026-01-25"
-BENCH = ["metr_doubling", "frontiermath_t4", "remote_labor_index", "openai_proof_qa", "gsobench", "eci"]
 KNOWN = {"revenue", "frontiermath_t4", "remote_labor_index", "gsobench", "metr_uplift", "eci"}  # prereg section 0
-PRIMARY_GROUPS = ["lab", "superforecaster", "skeptic", "researcher"]
 MIN_N = 3
 SENSITIVITY = {
     "S1": ["--include-approximate"], "S2a": ["--norm-scale", "0.5"], "S2b": ["--norm-scale", "2"],
@@ -78,11 +76,6 @@ class Opts:
             bits.append(f"norm_width x {self.norm_scale}")
         return "; ".join(bits) or "primary analysis"
 
-    def group(self, category):
-        if category in ("lab_exec", "lab_employee"):
-            return "lab"
-        return category
-
 
 class Study:
     def __init__(self, opts):
@@ -118,8 +111,8 @@ class Study:
                 best[key] = r
         return list(best.values())
 
-    def cat(self, name):
-        return self.o.group(self.people.get(name, {}).get("category", "none"))
+    def kind(self, name):
+        return self.people.get(name, {}).get("kind", "person")
 
 
 # ---------- report sections ----------
@@ -128,14 +121,14 @@ def section_side_by_side(s):
     lines = ["## 1. Forecasts side by side", "",
              "All recorded forecasts. **Used** = meets the inclusion rules for this run (prereg section 2).", ""]
     for qid, q in s.q.items():
-        rows = sorted((s.cat(r["forecaster"]), r["forecaster"], r["median"],
+        rows = sorted((s.kind(r["forecaster"]), r["forecaster"], r["median"],
                        f'{r["p_low"]} to {r["p_high"]} ({r["interval"]})' if r["p_low"] else "", r["made_on"], r["comparability"],
                        "yes" if (r["forecaster"], qid, r["made_on"]) in used else "no")
                       for r in s.all_fc if r["question_id"] == qid)
         lines += [f'### {q["title"]} ({q["unit"]})',
                   f'Start of 2026: {q["baseline"]} | Trend baseline: {q.get("trend_baseline") or "none"} | '
                   f'Manifold now: {s.manifold.get(qid, "n/a")} | Resolution: {fmt(s.res.get(qid)) or "pending"}', "",
-                  table(["Group", "Forecaster", "Median", "Interval", "Made", "Comparability", "Used"], rows), ""]
+                  table(["Kind", "Forecaster", "Median", "Interval", "Made", "Comparability", "Used"], rows), ""]
     return lines
 
 
@@ -166,7 +159,7 @@ def section_published(s):
         q = s.q[qid]
         se = s.signed(qid, pred)
         skill = abs(s.signed(qid, q["crowd_median"])) - abs(se)
-        out.append({"forecaster": r["forecaster"], "group": s.cat(r["forecaster"]), "question_id": qid, "median": pred,
+        out.append({"forecaster": r["forecaster"], "kind": s.kind(r["forecaster"]), "question_id": qid, "median": pred,
                     "resolution": s.res[qid], "signed_error": round(se, 4), "abs_error": round(abs(se), 4),
                     "skill_vs_crowd": round(skill, 4)})
         lo, hi = num(r["p_low"]), num(r["p_high"])
@@ -178,12 +171,11 @@ def section_published(s):
         w.writerows(out)
     per = {}
     for r in out:
-        per.setdefault((r["group"], r["forecaster"]), []).append(r)
-    rows = sorted(((g, n, len(v), fmt(st.mean(x["signed_error"] for x in v)), fmt(st.mean(x["abs_error"] for x in v)),
-                    fmt(st.mean(x["skill_vs_crowd"] for x in v))) for (g, n), v in per.items()), key=lambda x: x[0])
+        per.setdefault((r["kind"], r["forecaster"]), []).append(r)
+    rows = sorted(((k, n, len(v), fmt(st.mean(x["signed_error"] for x in v)), fmt(st.mean(x["abs_error"] for x in v)),
+                    fmt(st.mean(x["skill_vs_crowd"] for x in v))) for (k, n), v in per.items()), key=lambda x: x[0])
     lines += ["Signed error > 0 means more progress was forecast than happened (bullish). Skill > 0 means closer than the crowd median.", "",
-              table(["Group", "Forecaster", "Questions", "Mean signed", "Mean abs error", "Mean skill vs crowd"], rows), ""]
-    lines += hypotheses_direction(s, {n: [x for x in v if x["question_id"] in BENCH] for (_, n), v in per.items()})
+              table(["Kind", "Forecaster", "Questions", "Mean signed", "Mean abs error", "Mean skill vs crowd"], rows), ""]
     if cover:
         def nominal(label):  # 'p10-p90' -> 0.8
             ps = [float(x) for x in label.replace("p", "").split("-")]
@@ -196,149 +188,82 @@ def section_published(s):
     return lines
 
 
-def hypotheses_direction(s, bench_by_person):
-    """H1 and H2 on per-person mean signed benchmark error."""
-    per_person = {n: st.mean(x["signed_error"] for x in v) for n, v in bench_by_person.items() if v}
-    groups = {}
-    for n, v in per_person.items():
-        groups.setdefault(s.cat(n), []).append(v)
-    lines = ["### H1 / H2 (benchmark direction, published forecasts)", ""]
-    lab, sf, sk = groups.get("lab", []), groups.get("superforecaster", []), groups.get("skeptic", [])
-    if len(lab) >= MIN_N and len(sf) >= MIN_N:
-        lo, hi = stats.bootstrap_ci(lab, sf)
-        p = stats.permutation_p(lab, sf, alternative="greater")
-        lines.append(f"H1: lab minus superforecaster = {fmt(stats.diff_means(lab, sf))} (95% CI {fmt(lo)} to {fmt(hi)}), one-sided p = {fp(p)}.")
-    else:
-        lines.append(f"H1: descriptive only (lab n={len(lab)}, superforecaster n={len(sf)}; need {MIN_N} each).")
-    crowd = st.mean(s.signed(q, s.q[q]["crowd_median"]) for q in BENCH if q in s.q and q in s.res) if any(q in s.res for q in BENCH) else None
-    if len(sk) >= MIN_N:
-        p0, (lo, hi) = stats.one_sample_test(sk, 0, alternative="less")
-        pc, _ = stats.one_sample_test(sk, crowd, alternative="less")
-        lines.append(f"H2: skeptics' mean = {fmt(st.mean(sk))} (95% CI {fmt(lo)} to {fmt(hi)}); p(< 0) = {fp(p0)}; "
-                     f"p(< crowd {fmt(crowd)}) = {fp(pc)}.")
-    else:
-        lines.append(f"H2: descriptive only (skeptic n={len(sk)}). Crowd median's mean signed benchmark error: {fmt(crowd)}.")
-    desc = [(g, len(v), fmt(st.mean(v))) for g, v in sorted(groups.items())]
-    return lines + ["", table(["Group", "People", "Mean signed benchmark error"], desc), ""]
-
-
 def leaderboard_rows(year):
     p = DATA / "raw" / f"ai{year}_leaderboard.json"
-    if not p.exists():
-        return None, None
-    rows = json.loads(p.read_text(encoding="utf-8"))
-    qkeys = [k for k, v in rows[0].items() if isinstance(v, (int, float)) and k not in ("overallScore", "questionsAnswered")]
-    return rows, qkeys
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def per_q_score(r):
     return r["overallScore"] / r["questionsAnswered"] if r.get("questionsAnswered") else None
 
 
-def section_leaderboard_2026(s):
-    lines = ["## 4. H3: official 2026 leaderboard by group", ""]
-    rows, qkeys = leaderboard_rows(2026)
+def summary(groups):
+    return table(["Group", "n", "Median score per Q", "Mean score per Q"],
+                 [(g, len(v), fmt(st.median(v)), fmt(st.mean(v))) for g, v in groups if v])
+
+
+def section_h5(s):
+    lines = [f"## 4. H5: the 2025 top {cohort.TOP_N}, short vs long AGI timelines, on 2026 scores", ""]
+    members, locked = cohort.members()
+    rows = leaderboard_rows(2026)
+    if not locked:
+        return lines + ["Timeline labels are not locked yet (`python scripts/cohort.py --lock`).", ""]
     if rows is None:
-        return lines + ["Leaderboard not published yet (`python scripts/fetch.py`).", ""]
-    labels = locked_labels(2026)
-    named = [r for r in rows if (r.get("name") or "Anonymous").strip() not in ("", "Anonymous")]
-    if labels is None:
-        return lines + [f"{len(rows)} forecasters, {len(named)} named. **Scores by group are hidden until labels are locked**: "
-                        "run `python scripts/label_names.py`, label blind, then `--lock`.", ""]
+        return lines + ["2026 leaderboard not published yet (`python scripts/fetch.py`).", ""]
     if s.o.drop_known:
-        lines += ["**S5 is not implemented for H3 yet:** the official scores are per question, but mapping the 2026 leaderboard's "
-                  "question keys to `KNOWN` needs the published format. The numbers below are the primary H3 numbers.", ""]
-    lab_rows = list(labels.values())
-    kappa = stats.cohen_kappa([r["coder_a"] for r in lab_rows], [r["coder_b"] for r in lab_rows])
-    scores = {}
-    for r in named:
-        lab = labels.get(r["name"].strip().lower())
-        v = per_q_score(r)
-        if lab and v is not None:
-            scores.setdefault(s.o.group(lab["final_category"]), []).append(v)
-    allv = [v for vs in scores.values() for v in vs]
-    tests, out = [], []
-    for g in PRIMARY_GROUPS:
-        a = scores.get(g, [])
-        rest = [v for gg, vs in scores.items() if gg != g for v in vs]
-        if len(a) >= MIN_N and len(rest) >= MIN_N:
-            lo, hi = stats.bootstrap_ci(a, rest)
-            tests.append((g, len(a), stats.diff_means(a, rest), lo, hi, stats.permutation_p(a, rest)))
-        else:
-            out.append((g, len(a), fmt(st.mean(a)) if a else "", "", "", "descriptive only"))
-    adj = stats.holm([t[5] for t in tests]) if tests else []
-    for t, pa in zip(tests, adj):
-        out.append((t[0], t[1], fmt(t[2]), f"{fmt(t[3])} to {fmt(t[4])}", fp(t[5]), fp(pa)))
-    lines += [f"{len(rows)} forecasters; {len(named)} named; {len(allv)} labelled and scored. Inter-coder kappa: {fmt(kappa)}.", "",
-              "Mean official score per answered question, group minus all other named forecasters.", "",
-              table(["Group", "n", "Difference", "95% CI", "p", "Holm p"], out), "",
-              table(["Group", "n", "Mean score per Q"], [(g, len(v), fmt(st.mean(v))) for g, v in sorted(scores.items())]), ""]
-    return lines + section_persistence(labels)
+        lines += ["**S5 is not implemented for H5 yet:** the official scores are per question, but mapping the 2026 "
+                  "leaderboard's question keys to `KNOWN` needs the published format. The numbers below are the primary numbers.", ""]
+    groups, everyone = {}, []
+    for r in rows:
+        v, m = per_q_score(r), members.get(norm_name(r.get("name")))
+        if v is not None and norm_name(r.get("name")):
+            everyone.append(v)
+            if m:
+                groups.setdefault(cohort.timeline(m), []).append(v)
+    short, long_ = groups.get("short", []), groups.get("long", [])
+    named = len({m["rank_2025"] for m in members.values()})
+    lines += [f"{named} named members; {sum(map(len, groups.values()))} found on the 2026 leaderboard. "
+              f"Short = own stated AGI median of {cohort.SHORT_BY} or earlier. Official score per answered question.", ""]
+    if len(short) >= MIN_N and len(long_) >= MIN_N:
+        lo, hi = stats.bootstrap_ci(short, long_)
+        lines.append(f"**Median short minus median long = {fmt(stats.diff_medians(short, long_))}** "
+                     f"(95% CI {fmt(lo)} to {fmt(hi)}), two-sided permutation p = {fp(stats.permutation_p(short, long_))}.")
+    else:
+        lines.append(f"Descriptive only (short n={len(short)}, long n={len(long_)}; need {MIN_N} each).")
+    cohort_all = [v for vs in groups.values() for v in vs]
+    lines += ["", summary([*sorted(groups.items()), ("whole cohort", cohort_all), ("all named 2026", everyone)]), ""]
+    return lines + section_persistence()
 
 
-def section_persistence(labels_2026):
-    r25, _ = leaderboard_rows(2025)
-    r26, _ = leaderboard_rows(2026)
+def section_persistence():
+    r25, r26 = leaderboard_rows(2025), leaderboard_rows(2026)
     lines = ["### Secondary: skill persistence 2025 -> 2026", ""]
     if not (r25 and r26):
         return lines + ["Needs both leaderboards.", ""]
-    a = {r["name"].strip().lower(): per_q_score(r) for r in r25 if r.get("name") not in (None, "Anonymous")}
-    pairs = [(a[n], per_q_score(r)) for r in r26 for n in [(r.get("name") or "").strip().lower()]
-             if n and n != "anonymous" and a.get(n) is not None and per_q_score(r) is not None]
+    a = {norm_name(r.get("name")): per_q_score(r) for r in r25 if norm_name(r.get("name"))}
+    pairs = [(a[n], per_q_score(r)) for r in r26 for n in [norm_name(r.get("name"))]
+             if n and a.get(n) is not None and per_q_score(r) is not None]
     if len(pairs) < MIN_N:
         return lines + [f"Only {len(pairs)} people on both leaderboards.", ""]
-
-    def ranks(xs):
-        order = sorted(range(len(xs)), key=lambda i: xs[i])
-        r = [0] * len(xs)
-        for k, i in enumerate(order):
-            r[i] = k
-        return r
-
-    def spearman(x, y):
-        return st.correlation(ranks(x), ranks(y))
-
-    x, y = [p[0] for p in pairs], [p[1] for p in pairs]
-    rho = spearman(x, y)
-    import random
-    rng, hits = random.Random(stats.SEED), 0
-    for _ in range(stats.N_RESAMPLES):
-        yy = y[:]
-        rng.shuffle(yy)
-        hits += spearman(x, yy) >= rho
-    return lines + [f"{len(pairs)} people on both. Spearman rho = {fmt(rho)}, one-sided p = {fp((hits + 1) / (stats.N_RESAMPLES + 1))}.", ""]
+    rho, p = stats.spearman_p([x for x, _ in pairs], [y for _, y in pairs])
+    return lines + [f"{len(pairs)} people on both. Spearman rho = {fmt(rho)}, one-sided p = {fp(p)}.", ""]
 
 
 def section_backtest(s):
-    rows, qkeys = leaderboard_rows(2025)
-    lines = ["## 5. Exploratory: 2025 backtest (not blind)", "",
-             "Categories from `data/forecasters.csv`, assigned after seeing 2025 scores. Descriptive only.", ""]
-    if rows is None:
-        return lines
-    alias = {}
-    for r in s.people.values():
-        for n in filter(None, (r.get("leaderboard_names") or "").split(";")):
-            alias[n.strip().lower()] = r["name"]
-    ranked = sorted(rows, key=lambda r: -(r.get("overallScore") or -1e9))
-    found, groups = [], {}
-    for rank, r in enumerate(ranked, 1):
-        who = alias.get((r.get("name") or "").strip().lower())
-        if who and per_q_score(r) is not None:
-            g = s.cat(who)
-            found.append((g, who, rank, fmt(per_q_score(r)), r["questionsAnswered"]))
-            groups.setdefault(g, []).append(per_q_score(r))
-    named = sum(1 for r in rows if (r.get("name") or "Anonymous") != "Anonymous")
-    lines += [f"{len(rows)} forecasters, {named} named, {len(found)} categorized.", "",
-              table(["Group", "Forecaster", "Rank", "Score per Q", "Qs"], found), "",
-              table(["Group", "n", "Mean score per Q"], [(g, len(v), fmt(st.mean(v))) for g, v in sorted(groups.items())]), ""]
-    return lines
+    lines = ["## 5. Exploratory: the same groups on their 2025 scores", "",
+             "The cohort was chosen on these scores, so this is descriptive only.", ""]
+    members, _ = cohort.members()
+    groups = {}
+    for m in {m["rank_2025"]: m for m in members.values()}.values():
+        groups.setdefault(cohort.timeline(m), []).append(float(m["overall_score_2025"]) / int(m["questions_answered_2025"]))
+    return lines + ([summary(sorted(groups.items())), ""] if groups else ["Cohort not frozen (`python scripts/cohort.py`).", ""])
 
 
 def run(argv, outname):
     s = Study(Opts(argv))
-    lines = ["# 2026 AI forecasts by group", "",
+    lines = ["# 2026 AI forecasts: results", "",
              f"Run: **{s.o.describe()}**. Pre-registered plan: `PREREGISTRATION.md`. Inclusion cutoff: {CLOSE}.", ""]
-    for sec in (section_side_by_side, section_baselines, section_published, section_leaderboard_2026, section_backtest):
+    for sec in (section_side_by_side, section_baselines, section_published, section_h5, section_backtest):
         lines += sec(s)
     (REPORTS / outname).write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote reports/{outname}")
