@@ -2,7 +2,7 @@
 
 Among the best forecasters of the 2025 AI Forecasting Survey, do those who expected AGI by 2030 forecast 2026 better or worse than those who expected it later? This project follows the 2025 top 100 into the [2026 AI Forecasting Survey](https://forecast2026.ai) (AI Digest and AI Futures Project; [642 people took part](https://x.com/aidigest_/status/2019109214325715416); closed at the end of 25 Jan 2026 Anywhere on Earth, i.e. 26 Jan 12:00 UTC). It also scores the survey's crowd median against simple baselines, and the few forecasts published before the close.
 
-**Status: no scores yet.** The questions resolve on 31 Dec 2026, and AI Digest publishes the official results and leaderboard after that. The cohort's timeline labels are still being researched.
+**Status: no scores yet.** The questions resolve on 31 Dec 2026, and AI Digest publishes the official results and leaderboard after that. Timeline labels so far: 6 short, 9 long, 36 unknown, not locked yet.
 
 **How it guards against hindsight.** The analysis plan, **[PREREGISTRATION.md](PREREGISTRATION.md)**, was registered on 27 Nov 2026, ten months after the survey closed. Some outcomes were already partly visible then; they are listed in the plan's section 0.
 - All commit times are self-reported. The outside evidence is a [GitHub gist](https://gist.github.com/duskpeyl/364e65d9ab8768f1be61c5803df1714b) created 27 Nov 2026 20:19 UTC, its later revisions, and this repository's publication on 28 Nov 2026.

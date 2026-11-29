@@ -1,65 +1,65 @@
 rank_2025,name_2025,overall_score_2025,questions_answered_2025,aliases,agi_median_year,agi_term,evidence_url,evidence_date,notes
-1,Auro Mun,2.073441184304534,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+1,Auro Mun,2.073441184304534,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 2,Ryan Greenblatt,1.9866754498943762,10,,2033,full automation of AI R&D,https://www.lesswrong.com/posts/2ssPfDpdrjaM2rMbn/my-agi-timeline-updates-from-gpt-5-and-2025-so-far-1,2025-08-20,"No stated median: ""45% chance by the start of 2033"", so 50% falls in 2033 or later; recorded as 2033."
 3,Ajeya,1.9071277005316256,10,Ajeya Cotra,2036,99% of currently fully remote jobs automatable,https://www.lesswrong.com/posts/K2D45BNxnZjdpSX2j/ai-timelines,2023-11-10,"Same person as forecasters.csv. Median 13 years from the dialogue date, about 2036 (Aug 2022 post gave ~2040 for transformative AI). Latest pre-close median found."
 4,,1.8719404526902441,10,,,,,,
 5,,1.8591648550152329,9,,,,,,
 6,Luca,1.8554042900943408,10,,,,,,First name or handle only; not identified (accounts are not linked to people).
-7,Aaron Scher,1.8400560787317082,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+7,Aaron Scher,1.8400560787317082,10,,2030,basically all ML R&D automatable,https://x.com/aaronscher/status/1953534207537324248,2025-08-07,"Prior median ""2028/29"", which GPT-5 ""shifts ... like a year back"", so 2029/30; midpoint rounded up. At the cut-off. Found by X history sweep 30 Nov 2026."
 8,Hunter Jay,1.8104156714368456,10,,2029,AGI,https://simplythought.substack.com/p/superintelligent-ai-is-possible-in,2024-08-09,"Own Substack footnote: ""50% odds of AGI and ASI by 2029 and 2032"". Same in his 18 Jun 2023 AGI Show predictions sheet; later pre-close posts give no year."
-9,Cody Rushing,1.7995722891429833,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+9,Cody Rushing,1.7995722891429833,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 10,Jonas Vollmer,1.7903056393133994,10,,2029,AGI,https://x.com/JonasVollmer/status/1907869214498763043,2025-04-03,"""I personally would expect AGI in 2026-2027 instead of 2028-2029 if this wasn't an unresolved problem"" (reliability); his expectation 2028-2029, recorded as 2029. Found by X search 30 Nov 2026."
-11,Luke Frymire,1.785055286931445,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
-12,Meeri Kuoppala,1.7615157715685088,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
-13,Josh You,1.7579082596774616,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+11,Luke Frymire,1.785055286931445,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
+12,Meeri Kuoppala,1.7615157715685088,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
+13,Josh You,1.7579082596774616,10,,,,,,"Weak: X says the AI Futures Dec 2025 forecast is ""maybe slightly later"" than his gut; no number. No stated median found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 14,Peter Wildeford,1.7498333467924732,10,,2033,AGI (99% of remote jobs automatable),https://blog.peterwildeford.com/p/official-white-house-policy-ai-is/comments,2025-07-24,"Own comment: gave 2030 earlier (Mar 2025) ""but have since moved more towards 2033-2034""; recorded as 2033."
 15,Sid,1.732543743522957,10,,,,,,First name or handle only; not identified (accounts are not linked to people).
 16,Thomas Larsen,1.7249316817551248,10,,2033,strong AGI,https://asteriskmag.substack.com/cp/178724559,2025-11-12,"Co-authored Asterisk piece: medians of ""Daniel, Eli, and Thomas"" for strong AGI ""are 2030, 2035, and 2033"". Consistent with his LessWrong comment of 6 Apr 2025 (""my median is early 2030s"") and tweet of 21 Nov 2025 (longer than Daniel)."
 17,,1.7137658652431962,10,,,,,,
-18,Adam Kaufman,1.6932457634911509,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+18,Adam Kaufman,1.6932457634911509,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 19,,1.6364538860842495,8,,,,,,
 20,,1.6274341092039168,10,,,,,,
-21,Olli Järviniemi,1.5923808908182733,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+21,Olli Järviniemi,1.5923808908182733,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 22,,1.5641857140655833,10,,,,,,
-23,Nathan Labenz,1.5456881403480465,10,,,,,,"Weak, no year: says expecting AGI only by 2035 now makes one ""an AI bear"". No stated median found (web, LessWrong, X; 30 Nov 2026)."
-24,Lukas Finnveden,1.545148058771543,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
-25,Thomas Lemoine,1.5112032364345358,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+23,Nathan Labenz,1.5456881403480465,10,,2029,Powerful AI (aka AGI),https://x.com/labenz/status/1894862606839718174,2025-02-24,"Thread: ""Powerful AI"" (aka AGI) ""~2-5 years out"", i.e. 2027-2030; range midpoint rounded up. Found by X history sweep 30 Nov 2026."
+24,Lukas Finnveden,1.545148058771543,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
+25,Thomas Lemoine,1.5112032364345358,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 26,Shaïman,1.498713803483339,9,,,,,,First name or handle only; not identified (accounts are not linked to people).
 27,,1.489568381623168,10,,,,,,
-28,Owen Cotton-Barratt,1.4863760875270509,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+28,Owen Cotton-Barratt,1.4863760875270509,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 29,,1.4399201172667169,10,,,,,,
 30,,1.438864520732103,10,,,,,,
 31,,1.4372771724461955,10,,,,,,
 32,,1.401220622173051,10,,,,,,
-33,Sawyer Bernath,1.399608426566509,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+33,Sawyer Bernath,1.399608426566509,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 34,,1.387850527276147,10,,,,,,
-35,Buck Shlegeris,1.3827372704946026,10,,2040,AI timelines (milestone not named),https://futureoflife.org/podcast/an-overview-of-technical-ai-alignment-in-2018-and-2019-with-buck-shlegeris-and-rohin-shah/,2020-04-16,"FLI podcast: ""puts my median at around 2040"". Stale: latest stated median found; Feb 2025 (80,000 Hours #214) only calls capable AI in 2-7 years ""really plausible"", no median."
+35,Buck Shlegeris,1.3827372704946026,10,,2040,AI timelines (milestone not named),https://futureoflife.org/podcast/an-overview-of-technical-ai-alignment-in-2018-and-2019-with-buck-shlegeris-and-rohin-shah/,2020-04-16,"FLI podcast: ""puts my median at around 2040"". Stale: latest stated median found; Feb 2025 (80,000 Hours #214) only calls capable AI in 2-7 years ""really plausible"", no median. X Aug 2025: 25% on full-blown superintelligence within 5 years, consistent with long."
 36,,1.3650496100872844,10,,,,,,
 37,,1.340357750543457,10,,,,,,
 38,,1.3372381608235067,10,,,,,,
-39,Jasper Götting,1.3342397736882707,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+39,Jasper Götting,1.3342397736882707,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 40,,1.329743256383549,10,,,,,,
 41,Daniel Kokotajlo,1.3231316030996865,10,,2030,AGI,https://www.lesswrong.com/posts/qPco9BX5kmKCDzzW9/clarifying-how-our-ai-timelines-forecasts-have-changed,2025-11-21,"Tweet of 21 Nov 2025: ""around 2030, lots of uncertainty though"", quoted in the AI Futures post of 27 Jan 2026. At the 2030 cut-off."
 42,,1.3152838905304405,10,,,,,,
-43,Xavi Costafreda-Fu,1.3051122071709984,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
-44,Peter Barnett,1.3025420361582216,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+43,Xavi Costafreda-Fu,1.3051122071709984,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
+44,Peter Barnett,1.3025420361582216,10,,2031,AGI timelines,https://x.com/peterbarnett_/status/2012340472899846323,2026-01-17,"Reply: ""2030-2032 median with wide error bars"" (same as Dec 2024); range midpoint. Found by X history sweep 30 Nov 2026."
 45,,1.2896522944403945,7,,,,,,
-46,Gabriel Wu,1.2763481690862222,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+46,Gabriel Wu,1.2763481690862222,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 47,Julian Michael,1.2728713338352815,10,,,,,,"Weak, no year: undated (~2021) Bio Anchors review, ""especially bearish on the next 20-30 years"". No stated median found (web, LessWrong, X; 30 Nov 2026)."
 48,,1.2614136943307364,10,,,,,,
-49,Ben Esche,1.2444852891137008,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
-50,Will Kiely,1.23237582488635,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+49,Ben Esche,1.2444852891137008,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
+50,Will Kiely,1.23237582488635,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 51,,1.198371127890967,10,,,,,,
 52,,1.1948846743879764,10,,,,,,
 53,,1.1809238745740485,10,,,,,,
 54,,1.1797773178630195,10,,,,,,
 55,,1.1724773841171912,10,,,,,,
 56,Isabel J,1.1674684990492987,10,,,,,,First name or handle only; not identified (accounts are not linked to people).
-57,Anshul Khandelwal,1.1605388026413834,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+57,Anshul Khandelwal,1.1605388026413834,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 58,,1.1586540046165248,10,,,,,,
 59,,1.1536403013405123,10,,,,,,
-60,Robert Stroi,1.1289433468949857,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
-61,Jacob Goldman-Wetzler,1.1127634178671864,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+60,Robert Stroi,1.1289433468949857,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
+61,Jacob Goldman-Wetzler,1.1127634178671864,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 62,Tyler,1.1101371735092016,10,,,,,,First name or handle only; not identified (accounts are not linked to people).
 63,,1.0731480134263043,10,,,,,,
 64,,1.0699076094552515,10,,,,,,
@@ -70,10 +70,10 @@ rank_2025,name_2025,overall_score_2025,questions_answered_2025,aliases,agi_media
 69,,1.0269039143736662,10,,,,,,
 70,,1.0246501120639728,10,,,,,,
 71,,1.0241894218510503,10,,,,,,
-72,James Lucassen,1.0051874922027082,8,,,,,,Searched 30 Nov 2026: no dated median before close found.
+72,James Lucassen,1.0051874922027082,8,,2029,high-level machine intelligence,https://x.com/jzlucassen/status/1874841175590629807,2025-01-02,"Own thread on his 2025 survey entry: HLMI median ""I put 2029"". Account @jzlucassen, display name James Lucassen. Found by X history sweep 30 Nov 2026."
 73,,1.0008804303532182,10,,,,,,
-74,Elliott Thornley,0.989498283278947,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
-75,Max Nadeau,0.9621651436410277,7,,,,,,Searched 30 Nov 2026: no dated median before close found.
+74,Elliott Thornley,0.989498283278947,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
+75,Max Nadeau,0.9621651436410277,7,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 76,jim,0.9557093200221289,10,,,,,,First name or handle only; not identified (accounts are not linked to people).
 77,Damian,0.9500096584580006,10,,,,,,First name or handle only; not identified (accounts are not linked to people).
 78,,0.9352969855772286,10,,,,,,
@@ -85,7 +85,7 @@ rank_2025,name_2025,overall_score_2025,questions_answered_2025,aliases,agi_media
 84,,0.8844946041441653,10,,,,,,
 85,,0.8726613037992232,7,,,,,,
 86,,0.8717192488894281,10,,,,,,
-87,Alex Mallen,0.871476662548789,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+87,Alex Mallen,0.871476662548789,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 88,,0.8688444911260627,10,,,,,,
 89,Seraphina,0.8658188981714815,10,,,,,,First name or handle only; not identified (accounts are not linked to people).
 90,,0.8625522217749779,8,,,,,,
@@ -94,8 +94,8 @@ rank_2025,name_2025,overall_score_2025,questions_answered_2025,aliases,agi_media
 93,,0.8485308123316965,10,,,,,,
 94,Tamay Besiroglu,0.8130567354705138,6,,2040,drop-in remote worker,https://www.dwarkesh.com/p/ege-tamay,2025-04-17,"No year in his own words: Ege Erdil said ~2045 and Tamay said to shade that by about five years, so about 2040; long under any reading (episode ""AGI is still 30 years away"")."
 95,,0.8091192692422637,10,,,,,,
-96,Valtteri Aurela,0.7970909362029683,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
-97,Dylan Xu,0.7871843126243188,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+96,Valtteri Aurela,0.7970909362029683,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
+97,Dylan Xu,0.7871843126243188,10,,,,,,"No dated median before close found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 98,JStoehler,0.761745593960879,10,,,,,,First name or handle only; not identified (accounts are not linked to people).
-99,Adrià Garriga Alonso,0.7583270689633709,10,,,,,,Searched 30 Nov 2026: no dated median before close found.
+99,Adrià Garriga Alonso,0.7583270689633709,10,,,,,,"Weak: X 21 Dec 2024 says AI passes even the best humans ""for 2027-2029, 2034 at most""; not a median for AGI. No stated median found (web, LessWrong, EA Forum, X; 30 Nov 2026)."
 100,,0.7512802395204898,10,,,,,,
