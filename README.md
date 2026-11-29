@@ -124,7 +124,7 @@ To add a published forecast, add a row to `data/forecasts.csv` with `made_on` (t
 
 ## Verifying the timestamp
 
-- The gist's first version (27 Nov 20:19 UTC) holds the plan with the first four changes in its Deviations log. The fifth, an archive-rule clarification, is in a later revision (28 Nov 08:37 UTC). The sixth (30 Nov) is not in the gist yet.
+- The gist's first version (27 Nov 20:19 UTC) holds the plan with the first four changes in its Deviations log. The fifth, an archive-rule clarification, is in a later revision (28 Nov 08:37 UTC). The sixth (30 Nov: new groups and the label lock) is in a revision of 29 Nov 22:18 UTC, which also lists hashes of the locked label file and the scripts.
 - Dates in the Deviations log and in commits are UTC+11, so the log's "28 Nov" close-time entry was made on 27 Nov at 20:16 UTC, before the gist.
 
 The gist's first version names commit `08d63eb`. Before publication, the history was rewritten to drop the share-card images and private rows, and that commit is now `29b6b48`, with identical file hashes. To check, compare the output of `git show 29b6b48:PREREGISTRATION.md | sha256sum` with `HASHES.txt` in the gist's first revision. On any platform (PowerShell's `>` would re-encode the file), use:
