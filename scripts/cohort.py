@@ -1,7 +1,10 @@
-"""The 2025 top-100 cohort and its timeline labels for H5 (PREREGISTRATION.md, Deviations log 30 Nov 2026).
+"""The 2025 cohorts and their timeline labels for H5 (PREREGISTRATION.md, Deviations log, 30 Nov 2026 entries).
 
-  python scripts/cohort.py           # freeze data/top100_2025.csv from data/raw/ai2025_leaderboard.json
-  python scripts/cohort.py --lock    # validate the timeline columns and lock the file (sha256)
+  python scripts/cohort.py [--rest]           # freeze a cohort file from data/raw/ai2025_leaderboard.json
+  python scripts/cohort.py [--rest] --lock    # validate its timeline columns and lock it (sha256)
+
+Two files: `top100` (ranks 1-100, primary H5) and `rest` (named entries ranked 101 and below, added for the
+secondary analysis over all named 2025 forecasters).
 
 Rank is AI Digest's 2025 order (overallScore, descending). Anonymous entries keep their rank but cannot be
 followed into 2026. For each named member the labeller fills, from public statements dated on or before the
@@ -17,8 +20,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "raw" / "ai2025_leaderboard.json"
-OUT, LOCK = ROOT / "data" / "top100_2025.csv", ROOT / "data" / "top100_2025.lock.json"
 TOP_N, SHORT_BY, CLOSE = 100, 2030, "2026-01-25"
+COHORTS = {"top100": "top100_2025", "rest": "named2025_rest"}
 FIELDS = ["rank_2025", "name_2025", "overall_score_2025", "questions_answered_2025",
           "aliases", "agi_median_year", "agi_term", "evidence_url", "evidence_date", "notes"]
 
@@ -39,20 +42,28 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def freeze():
+def paths(which):
+    return ROOT / "data" / f"{COHORTS[which]}.csv", ROOT / "data" / f"{COHORTS[which]}.lock.json"
+
+
+def freeze(which):
+    OUT, _ = paths(which)
     if OUT.exists():
         sys.exit(f"{OUT.name} exists; it is frozen. Log any change in the Deviations log first.")
     rows = sorted(json.loads(SRC.read_text(encoding="utf-8")), key=lambda r: -r["overallScore"])
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
         w.writeheader()
-        for rank, r in enumerate(rows[:TOP_N], 1):
+        for rank, r in enumerate(rows, 1):
+            if (rank <= TOP_N) != (which == "top100") or (which == "rest" and not norm_name(r.get("name"))):
+                continue
             w.writerow({"rank_2025": rank, "name_2025": (r.get("name") or "").strip(), "overall_score_2025": r["overallScore"],
                         "questions_answered_2025": r["questionsAnswered"]})
-    print(f"top {TOP_N} -> {OUT.relative_to(ROOT)}")
+    print(f"{which} -> {OUT.relative_to(ROOT)}")
 
 
-def lock():
+def lock(which):
+    OUT, LOCK = paths(which)
     rows = list(csv.DictReader(OUT.open(encoding="utf-8")))
     bad = [r["name_2025"] for r in rows if r["agi_median_year"].strip()
            and not (r["agi_median_year"].strip().isdigit() and r["evidence_url"] and CLOSE >= r["evidence_date"] > "")]
@@ -64,8 +75,9 @@ def lock():
                                               for t in ("short", "long", "unknown")) + " (named members)")
 
 
-def members():
+def members(which="top100"):
     """({normalised name or alias: row} for named members, locked?). Empty if not frozen."""
+    OUT, LOCK = paths(which)
     if not OUT.exists():
         return {}, False
     locked = LOCK.exists() and json.loads(LOCK.read_text(encoding="utf-8"))["sha256"] == sha(OUT)
@@ -80,4 +92,5 @@ def members():
 
 
 if __name__ == "__main__":
-    lock() if "--lock" in sys.argv else freeze()
+    which = "rest" if "--rest" in sys.argv else "top100"
+    lock(which) if "--lock" in sys.argv else freeze(which)

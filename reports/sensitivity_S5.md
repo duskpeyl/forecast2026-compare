@@ -80,16 +80,28 @@ Waiting for resolutions (`data/resolutions.csv`).
 
 40 eligible forecasts recorded; waiting for resolutions.
 
-## 4. H5: the 2025 top 100, short vs long AGI timelines, on 2026 scores
+## 4. H5: short vs long AGI timelines among 2025 forecasters, on 2026 scores
+
+Short = own stated AGI median of 2030 or earlier. The adjusted line compares what is left of each member's 2026 score after a straight-line fit on their 2025 score.
 
 2026 leaderboard not published yet (`python scripts/fetch.py`).
 
 ## 5. Exploratory: the same groups on their 2025 scores
 
-The cohort was chosen on these scores, so this is descriptive only.
+The cohorts were chosen on these scores, so this is descriptive only.
+
+**2025 top 100**
 
 | Group | n | Median score per Q | Mean score per Q |
 |---|---|---|---|
 | long | 9 | 0.14 | 0.15 |
 | short | 6 | 0.17 | 0.16 |
 | unknown | 36 | 0.13 | 0.13 |
+
+**All named 2025 forecasters**
+
+| Group | n | Median score per Q | Mean score per Q |
+|---|---|---|---|
+| long | 10 | 0.14 | 0.14 |
+| short | 8 | 0.14 | 0.12 |
+| unknown | 114 | 0.04 | 0.00 |

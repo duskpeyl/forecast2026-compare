@@ -202,9 +202,59 @@ def summary(groups):
                  [(g, len(v), fmt(st.median(v)), fmt(st.mean(v))) for g, v in groups if v])
 
 
+def score_2025(m):
+    return float(m["overall_score_2025"]) / int(m["questions_answered_2025"])
+
+
+def h5_groups(members, rows):
+    """({timeline: [(2026 score, 2025 score)]} for members found on the 2026 leaderboard, all named 2026 scores)."""
+    groups, everyone, seen = {}, [], set()
+    for r in rows:
+        v, m = per_q_score(r), members.get(norm_name(r.get("name")))
+        if v is None or not norm_name(r.get("name")):
+            continue
+        everyone.append(v)
+        if m and m["rank_2025"] not in seen:
+            seen.add(m["rank_2025"])
+            groups.setdefault(cohort.timeline(m), []).append((v, score_2025(m)))
+    return groups, everyone
+
+
+def h5_test(short, long_, label):
+    if len(short) < MIN_N or len(long_) < MIN_N:
+        return f"{label}: descriptive only (short n={len(short)}, long n={len(long_)}; need {MIN_N} each)."
+    lo, hi = stats.bootstrap_ci(short, long_)
+    return (f"**{label}: median short minus median long = {fmt(stats.diff_medians(short, long_))}** "
+            f"(95% CI {fmt(lo)} to {fmt(hi)}), two-sided permutation p = {fp(stats.permutation_p(short, long_))}.")
+
+
+def adjusted(groups):
+    """2026 score minus the value predicted from the 2025 score, by a line fitted to all found members."""
+    pairs = [p for ps in groups.values() for p in ps]
+    if len(pairs) < 3 or len({x for _, x in pairs}) < 2:
+        return {}
+    slope, icpt = st.linear_regression([x for _, x in pairs], [y for y, _ in pairs])
+    return {g: [y - (icpt + slope * x) for y, x in ps] for g, ps in groups.items()}
+
+
+def h5_block(members, rows, show_all=True):
+    groups, everyone = h5_groups(members, rows)
+    named = len({m["rank_2025"] for m in members.values()})
+    score = {g: [y for y, _ in ps] for g, ps in groups.items()}
+    adj = adjusted(groups)
+    return [f"{named} named members; {sum(map(len, groups.values()))} found on the 2026 leaderboard.", "",
+            h5_test(score.get("short", []), score.get("long", []), "Official score per answered question"), "",
+            h5_test(adj.get("short", []), adj.get("long", []), "Exploratory, adjusted for 2025 score"), "",
+            summary([*sorted(score.items()), ("whole cohort", [v for vs in score.values() for v in vs]),
+                     *[("all named 2026", everyone)] * show_all]), ""]
+
+
 def section_h5(s):
-    lines = [f"## 4. H5: the 2025 top {cohort.TOP_N}, short vs long AGI timelines, on 2026 scores", ""]
-    members, locked = cohort.members()
+    lines = ["## 4. H5: short vs long AGI timelines among 2025 forecasters, on 2026 scores", "",
+             f"Short = own stated AGI median of {cohort.SHORT_BY} or earlier. The adjusted line compares what is left "
+             "of each member's 2026 score after a straight-line fit on their 2025 score.", ""]
+    top, locked = cohort.members("top100")
+    rest, rest_locked = cohort.members("rest")
     rows = leaderboard_rows(2026)
     if not locked:
         return lines + ["Timeline labels are not locked yet (`python scripts/cohort.py --lock`).", ""]
@@ -213,25 +263,10 @@ def section_h5(s):
     if s.o.drop_known:
         lines += ["**S5 is not implemented for H5 yet:** the official scores are per question, but mapping the 2026 "
                   "leaderboard's question keys to `KNOWN` needs the published format. The numbers below are the primary numbers.", ""]
-    groups, everyone = {}, []
-    for r in rows:
-        v, m = per_q_score(r), members.get(norm_name(r.get("name")))
-        if v is not None and norm_name(r.get("name")):
-            everyone.append(v)
-            if m:
-                groups.setdefault(cohort.timeline(m), []).append(v)
-    short, long_ = groups.get("short", []), groups.get("long", [])
-    named = len({m["rank_2025"] for m in members.values()})
-    lines += [f"{named} named members; {sum(map(len, groups.values()))} found on the 2026 leaderboard. "
-              f"Short = own stated AGI median of {cohort.SHORT_BY} or earlier. Official score per answered question.", ""]
-    if len(short) >= MIN_N and len(long_) >= MIN_N:
-        lo, hi = stats.bootstrap_ci(short, long_)
-        lines.append(f"**Median short minus median long = {fmt(stats.diff_medians(short, long_))}** "
-                     f"(95% CI {fmt(lo)} to {fmt(hi)}), two-sided permutation p = {fp(stats.permutation_p(short, long_))}.")
-    else:
-        lines.append(f"Descriptive only (short n={len(short)}, long n={len(long_)}; need {MIN_N} each).")
-    cohort_all = [v for vs in groups.values() for v in vs]
-    lines += ["", summary([*sorted(groups.items()), ("whole cohort", cohort_all), ("all named 2026", everyone)]), ""]
+    lines += [f"### Primary: the 2025 top {cohort.TOP_N}", ""] + h5_block(top, rows)
+    lines += ["### Secondary: all named 2025 forecasters", ""]
+    lines += h5_block({**rest, **top}, rows, show_all=False) if rest_locked else [
+        "Labels for ranks 101 and below are not locked yet (`python scripts/cohort.py --rest --lock`).", ""]
     return lines + section_persistence()
 
 
@@ -251,12 +286,15 @@ def section_persistence():
 
 def section_backtest(s):
     lines = ["## 5. Exploratory: the same groups on their 2025 scores", "",
-             "The cohort was chosen on these scores, so this is descriptive only.", ""]
-    members, _ = cohort.members()
-    groups = {}
-    for m in {m["rank_2025"]: m for m in members.values()}.values():
-        groups.setdefault(cohort.timeline(m), []).append(float(m["overall_score_2025"]) / int(m["questions_answered_2025"]))
-    return lines + ([summary(sorted(groups.items())), ""] if groups else ["Cohort not frozen (`python scripts/cohort.py`).", ""])
+             "The cohorts were chosen on these scores, so this is descriptive only.", ""]
+    top, _ = cohort.members("top100")
+    rest, _ = cohort.members("rest")
+    for title, members in ((f"2025 top {cohort.TOP_N}", top), ("All named 2025 forecasters", {**rest, **top})):
+        groups = {}
+        for m in {m["rank_2025"]: m for m in members.values()}.values():
+            groups.setdefault(cohort.timeline(m), []).append(score_2025(m))
+        lines += [f"**{title}**", "", summary(sorted(groups.items())) if groups else "Cohort not frozen.", ""]
+    return lines
 
 
 def run(argv, outname):
