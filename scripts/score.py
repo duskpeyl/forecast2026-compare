@@ -251,8 +251,8 @@ def h5_block(members, rows, show_all=True):
 
 def section_h5(s):
     lines = ["## 4. H5: short vs long AGI timelines among 2025 forecasters, on 2026 scores", "",
-             f"Short = own stated AGI median of {cohort.SHORT_BY} or earlier. The adjusted line compares what is left "
-             "of each member's 2026 score after a straight-line fit on their 2025 score.", ""]
+             f"Short = own stated AGI median of {cohort.SHORT_BY} or earlier. Adjusted = 2026 score minus what the "
+             "2025 score predicts (straight-line fit).", ""]
     top, locked = cohort.members("top100")
     rest, rest_locked = cohort.members("rest")
     rows = leaderboard_rows(2026)

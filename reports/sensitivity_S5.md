@@ -82,7 +82,7 @@ Waiting for resolutions (`data/resolutions.csv`).
 
 ## 4. H5: short vs long AGI timelines among 2025 forecasters, on 2026 scores
 
-Short = own stated AGI median of 2030 or earlier. The adjusted line compares what is left of each member's 2026 score after a straight-line fit on their 2025 score.
+Short = own stated AGI median of 2030 or earlier. Adjusted = 2026 score minus what the 2025 score predicts (straight-line fit).
 
 2026 leaderboard not published yet (`python scripts/fetch.py`).
 
